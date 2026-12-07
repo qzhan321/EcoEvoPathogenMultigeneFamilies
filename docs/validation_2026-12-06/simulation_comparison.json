@@ -1,0 +1,837 @@
+[
+  {
+    "num": 10001,
+    "compiled_header_exact": true,
+    "tables": {
+      "alleles": {
+        "saved": {
+          "rows": 20056,
+          "sha256": "c06c0190f88af94e430d1d3531f9a28832784700cf6d17cdcbdbca9d71915dd3"
+        },
+        "rerun": {
+          "rows": 20056,
+          "sha256": "c06c0190f88af94e430d1d3531f9a28832784700cf6d17cdcbdbca9d71915dd3"
+        },
+        "identical": true
+      },
+      "extinct_geneAlleles": {
+        "saved": {
+          "rows": 4310,
+          "sha256": "272196204845198a0cfda49d40348e42e84ea31171e8b5bdfbe3d61f6790e66a"
+        },
+        "rerun": {
+          "rows": 4310,
+          "sha256": "272196204845198a0cfda49d40348e42e84ea31171e8b5bdfbe3d61f6790e66a"
+        },
+        "identical": true
+      },
+      "extinct_genes": {
+        "saved": {
+          "rows": 2155,
+          "sha256": "ca9b5f2cb8374b87cd0fbdda17439e8cf60f0cd68b3ceda261049c2787f07841"
+        },
+        "rerun": {
+          "rows": 2155,
+          "sha256": "ca9b5f2cb8374b87cd0fbdda17439e8cf60f0cd68b3ceda261049c2787f07841"
+        },
+        "identical": true
+      },
+      "genes": {
+        "saved": {
+          "rows": 10028,
+          "sha256": "fb6385652052cf422285e9c79aae456ed2e197ae5877862881e2641063bd56f1"
+        },
+        "rerun": {
+          "rows": 10028,
+          "sha256": "fb6385652052cf422285e9c79aae456ed2e197ae5877862881e2641063bd56f1"
+        },
+        "identical": true
+      },
+      "hosts": {
+        "saved": {
+          "rows": 170314,
+          "sha256": "4782326371fa45211cc7f2ed1d38b8bbce23671b5c8793904b72994b9c2bc28e"
+        },
+        "rerun": {
+          "rows": 170314,
+          "sha256": "4782326371fa45211cc7f2ed1d38b8bbce23671b5c8793904b72994b9c2bc28e"
+        },
+        "identical": true
+      },
+      "sampled_alleles": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "sampled_duration": {
+        "saved": {
+          "rows": 4,
+          "sha256": "c753465f596f0045e6bc529316f4cdb2dfabb44c0dbcdd99e512b5892f5a89aa"
+        },
+        "rerun": {
+          "rows": 4,
+          "sha256": "c753465f596f0045e6bc529316f4cdb2dfabb44c0dbcdd99e512b5892f5a89aa"
+        },
+        "identical": true
+      },
+      "sampled_genes": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "sampled_immunity": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "sampled_infections": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "sampled_strains": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "strains": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "summary": {
+        "saved": {
+          "rows": 4754,
+          "sha256": "f68d7a6f1be1e4fab9afaddfeaef30cc29ea6389ce262451d5594900f0aaefcd"
+        },
+        "rerun": {
+          "rows": 4754,
+          "sha256": "f68d7a6f1be1e4fab9afaddfeaef30cc29ea6389ce262451d5594900f0aaefcd"
+        },
+        "identical": true
+      },
+      "summary_alleles": {
+        "saved": {
+          "rows": 9508,
+          "sha256": "e581da623f480f6467839be4f96903a61c83f64f9ebd8215ff7c61e915611118"
+        },
+        "rerun": {
+          "rows": 9508,
+          "sha256": "e581da623f480f6467839be4f96903a61c83f64f9ebd8215ff7c61e915611118"
+        },
+        "identical": true
+      }
+    },
+    "all_data_match": true,
+    "summary_first_difference": null
+  },
+  {
+    "num": 40101,
+    "compiled_header_exact": true,
+    "tables": {
+      "alleles": {
+        "saved": {
+          "rows": 29040,
+          "sha256": "af6cb54f3224c65ec826be06b79063d110d261a3f5e4f1de836b6474fd51dfc3"
+        },
+        "rerun": {
+          "rows": 29040,
+          "sha256": "af6cb54f3224c65ec826be06b79063d110d261a3f5e4f1de836b6474fd51dfc3"
+        },
+        "identical": true
+      },
+      "extinct_geneAlleles": {
+        "saved": {
+          "rows": 13128,
+          "sha256": "fde9dff2b038cc3ac09c4e02264813a2e718e43d672aa26e9131c14b09aa5b2e"
+        },
+        "rerun": {
+          "rows": 13128,
+          "sha256": "fde9dff2b038cc3ac09c4e02264813a2e718e43d672aa26e9131c14b09aa5b2e"
+        },
+        "identical": true
+      },
+      "extinct_genes": {
+        "saved": {
+          "rows": 6564,
+          "sha256": "c0fe27fa652fa9357b75ec2191730bcfc6c11c7ac6dd0e613cbdb5e189ac3e39"
+        },
+        "rerun": {
+          "rows": 6564,
+          "sha256": "c0fe27fa652fa9357b75ec2191730bcfc6c11c7ac6dd0e613cbdb5e189ac3e39"
+        },
+        "identical": true
+      },
+      "genes": {
+        "saved": {
+          "rows": 14520,
+          "sha256": "51cd5aa0f10574eb9a9a31638472dd69466d9ff9694d6f5d983a230438be07c7"
+        },
+        "rerun": {
+          "rows": 14520,
+          "sha256": "51cd5aa0f10574eb9a9a31638472dd69466d9ff9694d6f5d983a230438be07c7"
+        },
+        "identical": true
+      },
+      "hosts": {
+        "saved": {
+          "rows": 170507,
+          "sha256": "be58b61e745d0e13f07e850ea23fd2c58f62e21ae57b801eece554336a1ca91c"
+        },
+        "rerun": {
+          "rows": 170507,
+          "sha256": "be58b61e745d0e13f07e850ea23fd2c58f62e21ae57b801eece554336a1ca91c"
+        },
+        "identical": true
+      },
+      "sampled_alleles": {
+        "saved": {
+          "rows": 326,
+          "sha256": "56f86246ef7b0ff464f1f09427a459e06f9a7c7f142e9f60e5533aa9b3f129c4"
+        },
+        "rerun": {
+          "rows": 326,
+          "sha256": "56f86246ef7b0ff464f1f09427a459e06f9a7c7f142e9f60e5533aa9b3f129c4"
+        },
+        "identical": true
+      },
+      "sampled_duration": {
+        "saved": {
+          "rows": 283,
+          "sha256": "4e645c9243124b003daf12422a2a40ef750644737693de364af4300ef681fe63"
+        },
+        "rerun": {
+          "rows": 283,
+          "sha256": "4e645c9243124b003daf12422a2a40ef750644737693de364af4300ef681fe63"
+        },
+        "identical": true
+      },
+      "sampled_genes": {
+        "saved": {
+          "rows": 163,
+          "sha256": "c4825e7e77100db4a80a1e4d32456c1827dc3ed52916a55f65bf652225144cec"
+        },
+        "rerun": {
+          "rows": 163,
+          "sha256": "c4825e7e77100db4a80a1e4d32456c1827dc3ed52916a55f65bf652225144cec"
+        },
+        "identical": true
+      },
+      "sampled_immunity": {
+        "saved": {
+          "rows": 77308,
+          "sha256": "f42f4a5f6d70b04b9bc92dd78287a2cd2d424b68bc27e6ac837b88804e504da0"
+        },
+        "rerun": {
+          "rows": 77308,
+          "sha256": "f42f4a5f6d70b04b9bc92dd78287a2cd2d424b68bc27e6ac837b88804e504da0"
+        },
+        "identical": true
+      },
+      "sampled_infections": {
+        "saved": {
+          "rows": 214,
+          "sha256": "7bee15643f32811949b9b88434601169f06300bbbce1c51b1a26bc5997796b61"
+        },
+        "rerun": {
+          "rows": 214,
+          "sha256": "7bee15643f32811949b9b88434601169f06300bbbce1c51b1a26bc5997796b61"
+        },
+        "identical": true
+      },
+      "sampled_strains": {
+        "saved": {
+          "rows": 3300,
+          "sha256": "564cc30778e50e168621971057400a9f91bda4b045ac0c718b74b1a1cdca2905"
+        },
+        "rerun": {
+          "rows": 3300,
+          "sha256": "564cc30778e50e168621971057400a9f91bda4b045ac0c718b74b1a1cdca2905"
+        },
+        "identical": true
+      },
+      "strains": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "summary": {
+        "saved": {
+          "rows": 4754,
+          "sha256": "6f1993b1af5e26d8d07d232dae408ad80550057623dc98aa5710d8fc50daaa21"
+        },
+        "rerun": {
+          "rows": 4754,
+          "sha256": "6f1993b1af5e26d8d07d232dae408ad80550057623dc98aa5710d8fc50daaa21"
+        },
+        "identical": true
+      },
+      "summary_alleles": {
+        "saved": {
+          "rows": 9508,
+          "sha256": "1e8cdb065e0bc1074158dbb78ec83c0e1373115d58ec592599c9adb9b9af4f74"
+        },
+        "rerun": {
+          "rows": 9508,
+          "sha256": "1e8cdb065e0bc1074158dbb78ec83c0e1373115d58ec592599c9adb9b9af4f74"
+        },
+        "identical": true
+      }
+    },
+    "all_data_match": true,
+    "summary_first_difference": null
+  },
+  {
+    "num": 55001,
+    "compiled_header_exact": true,
+    "tables": {
+      "alleles": {
+        "saved": {
+          "rows": 20064,
+          "sha256": "1477dd6c8095f468c73aa830f8acc6de0e5da0d34930314bd43d54e2100f9141"
+        },
+        "rerun": {
+          "rows": 20064,
+          "sha256": "1477dd6c8095f468c73aa830f8acc6de0e5da0d34930314bd43d54e2100f9141"
+        },
+        "identical": true
+      },
+      "extinct_geneAlleles": {
+        "saved": {
+          "rows": 4332,
+          "sha256": "6070ba6846fccae3cc355efcf401381d7659ac9487ec80160bb030d8c44e1b35"
+        },
+        "rerun": {
+          "rows": 4332,
+          "sha256": "6070ba6846fccae3cc355efcf401381d7659ac9487ec80160bb030d8c44e1b35"
+        },
+        "identical": true
+      },
+      "extinct_genes": {
+        "saved": {
+          "rows": 2166,
+          "sha256": "900d5f5144d935fdb9734ef054bbdb2463367b4a43124e1fc77d64641ca98f98"
+        },
+        "rerun": {
+          "rows": 2166,
+          "sha256": "900d5f5144d935fdb9734ef054bbdb2463367b4a43124e1fc77d64641ca98f98"
+        },
+        "identical": true
+      },
+      "genes": {
+        "saved": {
+          "rows": 10032,
+          "sha256": "37e129ad23f4c05684e425cee14a632a6a727f771ac5dda853f13982c5068489"
+        },
+        "rerun": {
+          "rows": 10032,
+          "sha256": "37e129ad23f4c05684e425cee14a632a6a727f771ac5dda853f13982c5068489"
+        },
+        "identical": true
+      },
+      "hosts": {
+        "saved": {
+          "rows": 170803,
+          "sha256": "69a45528ff58ae2eb28363da7384287e947f1a2ea87e81fe86c49d7b7398a27c"
+        },
+        "rerun": {
+          "rows": 170803,
+          "sha256": "69a45528ff58ae2eb28363da7384287e947f1a2ea87e81fe86c49d7b7398a27c"
+        },
+        "identical": true
+      },
+      "sampled_alleles": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "sampled_duration": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "sampled_genes": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "sampled_immunity": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "sampled_infections": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "sampled_strains": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "strains": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "summary": {
+        "saved": {
+          "rows": 4754,
+          "sha256": "6299eaf035eeae15ac1ab5dc5d16bc2dbc205d97cb5c99a15b7f43ddfa20358a"
+        },
+        "rerun": {
+          "rows": 4754,
+          "sha256": "6299eaf035eeae15ac1ab5dc5d16bc2dbc205d97cb5c99a15b7f43ddfa20358a"
+        },
+        "identical": true
+      },
+      "summary_alleles": {
+        "saved": {
+          "rows": 9508,
+          "sha256": "d67ebfcc0a3c57d29c8e56261615c89251415d32606ac2a830a4ca46d7cc0bef"
+        },
+        "rerun": {
+          "rows": 9508,
+          "sha256": "d67ebfcc0a3c57d29c8e56261615c89251415d32606ac2a830a4ca46d7cc0bef"
+        },
+        "identical": true
+      }
+    },
+    "all_data_match": true,
+    "summary_first_difference": null
+  },
+  {
+    "num": 60101,
+    "compiled_header_exact": true,
+    "tables": {
+      "alleles": {
+        "saved": {
+          "rows": 20000,
+          "sha256": "a06265e98c40d39ae9bcefd1b542dab7bba874e82ab9c36dfb21ad00b6aac8f0"
+        },
+        "rerun": {
+          "rows": 20000,
+          "sha256": "a06265e98c40d39ae9bcefd1b542dab7bba874e82ab9c36dfb21ad00b6aac8f0"
+        },
+        "identical": true
+      },
+      "extinct_geneAlleles": {
+        "saved": {
+          "rows": 4146,
+          "sha256": "057af9820acef3750d38c1437d5c3c9951ea213006d03f09919e90e96d6866b7"
+        },
+        "rerun": {
+          "rows": 4146,
+          "sha256": "057af9820acef3750d38c1437d5c3c9951ea213006d03f09919e90e96d6866b7"
+        },
+        "identical": true
+      },
+      "extinct_genes": {
+        "saved": {
+          "rows": 2073,
+          "sha256": "a7d556116daad434aaffa8fa02b7436d03e6b8de8655405e905c20b2ec8a6e19"
+        },
+        "rerun": {
+          "rows": 2073,
+          "sha256": "a7d556116daad434aaffa8fa02b7436d03e6b8de8655405e905c20b2ec8a6e19"
+        },
+        "identical": true
+      },
+      "genes": {
+        "saved": {
+          "rows": 10000,
+          "sha256": "75ef11292cdf20527bacfdac71ddabf30ca30ebbc9971719010806f85e3b84e5"
+        },
+        "rerun": {
+          "rows": 10000,
+          "sha256": "75ef11292cdf20527bacfdac71ddabf30ca30ebbc9971719010806f85e3b84e5"
+        },
+        "identical": true
+      },
+      "hosts": {
+        "saved": {
+          "rows": 170356,
+          "sha256": "55e37b6ac39c3b2fb03dd3f90fb9f4de5c0dd66750c7aa067d50d87ad6f77c69"
+        },
+        "rerun": {
+          "rows": 170532,
+          "sha256": "09adfd564f4e6a6581c95970bdbe114ef5d6d85cb404154a38cfce764ceb8412"
+        },
+        "identical": false
+      },
+      "sampled_alleles": {
+        "saved": {
+          "rows": 120,
+          "sha256": "7f7bf9932f355a7af6a2e4b26a7a3d98ca72b5309a0757a6d4c6d06358c65573"
+        },
+        "rerun": {
+          "rows": 120,
+          "sha256": "7f7bf9932f355a7af6a2e4b26a7a3d98ca72b5309a0757a6d4c6d06358c65573"
+        },
+        "identical": true
+      },
+      "sampled_duration": {
+        "saved": {
+          "rows": 188,
+          "sha256": "09abc31ecc92cc21bff771306370dcff602f379b2c65748346b1c2958e6f6599"
+        },
+        "rerun": {
+          "rows": 237,
+          "sha256": "4a8bef98168cf6bc9473232a4db191088c437ee0be29227eb31a2942803b858a"
+        },
+        "identical": false
+      },
+      "sampled_genes": {
+        "saved": {
+          "rows": 60,
+          "sha256": "ff32f0dadb7990876289c4743ac6ddabcf81b030ded80370195e928898ab0f3e"
+        },
+        "rerun": {
+          "rows": 60,
+          "sha256": "ff32f0dadb7990876289c4743ac6ddabcf81b030ded80370195e928898ab0f3e"
+        },
+        "identical": true
+      },
+      "sampled_immunity": {
+        "saved": {
+          "rows": 16946,
+          "sha256": "5f2832d91adbbf7dd9fa34f3f0185be9d2721a65b1fc1e70a0a1bd644222b784"
+        },
+        "rerun": {
+          "rows": 43937,
+          "sha256": "17ebfd537484e6c5e044564cab64e274b98ee829c57dc9aa8f18b9502cdf96ec"
+        },
+        "identical": false
+      },
+      "sampled_infections": {
+        "saved": {
+          "rows": 106,
+          "sha256": "a950d8bd0744f2574eb04aa5e8c03e93ba68c6e51b3251c9fd76965ca66fd6d6"
+        },
+        "rerun": {
+          "rows": 296,
+          "sha256": "c20ac6aa528b3f33fd3197af9938173d0c7e9104c98db14a674b5ff031d2db43"
+        },
+        "identical": false
+      },
+      "sampled_strains": {
+        "saved": {
+          "rows": 60,
+          "sha256": "52bcb86916d595d7bffb6ca62b02f5de9655ccf2778278068df0e59b507565c4"
+        },
+        "rerun": {
+          "rows": 60,
+          "sha256": "52bcb86916d595d7bffb6ca62b02f5de9655ccf2778278068df0e59b507565c4"
+        },
+        "identical": true
+      },
+      "strains": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "summary": {
+        "saved": {
+          "rows": 4754,
+          "sha256": "5d02bb346d3e1bbf2f32103b413ffacae012c05c4066e8f6aeb7838290657ae6"
+        },
+        "rerun": {
+          "rows": 4754,
+          "sha256": "416db875da07d2e5ff303bc2404a50ffff14eccdecd415d7d525c409448a522e"
+        },
+        "identical": false
+      },
+      "summary_alleles": {
+        "saved": {
+          "rows": 9508,
+          "sha256": "c48bd0568750d3ec9aac10cefa35a0dc8a2f1c95c336023668d81611f360d649"
+        },
+        "rerun": {
+          "rows": 9508,
+          "sha256": "c48bd0568750d3ec9aac10cefa35a0dc8a2f1c95c336023668d81611f360d649"
+        },
+        "identical": true
+      }
+    },
+    "all_data_match": false,
+    "summary_first_difference": [
+      [
+        41820,
+        0,
+        56,
+        56,
+        3,
+        526,
+        1,
+        60,
+        3,
+        1
+      ],
+      [
+        41820,
+        0,
+        56,
+        56,
+        2,
+        529,
+        1,
+        60,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "num": 60201,
+    "compiled_header_exact": true,
+    "tables": {
+      "alleles": {
+        "saved": {
+          "rows": 20000,
+          "sha256": "d22d519ab0a5b2e941181511c73848f59b4ed4fad72694e101b6f748bc669456"
+        },
+        "rerun": {
+          "rows": 20000,
+          "sha256": "d22d519ab0a5b2e941181511c73848f59b4ed4fad72694e101b6f748bc669456"
+        },
+        "identical": true
+      },
+      "extinct_geneAlleles": {
+        "saved": {
+          "rows": 4280,
+          "sha256": "b8b434375228a07d110db099485d9107df4a898c587c72229d18c786c49cad0f"
+        },
+        "rerun": {
+          "rows": 4280,
+          "sha256": "b8b434375228a07d110db099485d9107df4a898c587c72229d18c786c49cad0f"
+        },
+        "identical": true
+      },
+      "extinct_genes": {
+        "saved": {
+          "rows": 2140,
+          "sha256": "7df3b179720182e4aa8de070f894550374f4eb937a58e0c42da86e27882336bd"
+        },
+        "rerun": {
+          "rows": 2140,
+          "sha256": "7df3b179720182e4aa8de070f894550374f4eb937a58e0c42da86e27882336bd"
+        },
+        "identical": true
+      },
+      "genes": {
+        "saved": {
+          "rows": 10000,
+          "sha256": "63639e960d3586309a8fe0431185ae91f16237bdf2724132155886e96faa7e26"
+        },
+        "rerun": {
+          "rows": 10000,
+          "sha256": "63639e960d3586309a8fe0431185ae91f16237bdf2724132155886e96faa7e26"
+        },
+        "identical": true
+      },
+      "hosts": {
+        "saved": {
+          "rows": 170379,
+          "sha256": "d9ecc4dbd86509a3173090b3f40cd5b85ad95db5f5f3773ecfebb8c651f85658"
+        },
+        "rerun": {
+          "rows": 170379,
+          "sha256": "d9ecc4dbd86509a3173090b3f40cd5b85ad95db5f5f3773ecfebb8c651f85658"
+        },
+        "identical": true
+      },
+      "sampled_alleles": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "sampled_duration": {
+        "saved": {
+          "rows": 7,
+          "sha256": "2e78d61fdc0367b04db44f7ccd02e9ac2b8d5c8ba2ee1f5df0cd2aa4425f66db"
+        },
+        "rerun": {
+          "rows": 7,
+          "sha256": "2e78d61fdc0367b04db44f7ccd02e9ac2b8d5c8ba2ee1f5df0cd2aa4425f66db"
+        },
+        "identical": true
+      },
+      "sampled_genes": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "sampled_immunity": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "sampled_infections": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "sampled_strains": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "strains": {
+        "saved": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rerun": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "identical": true
+      },
+      "summary": {
+        "saved": {
+          "rows": 4802,
+          "sha256": "c34eb74a81227ae2623971956c6f70062f1069082dc3b2b194a4cea8da646b8f"
+        },
+        "rerun": {
+          "rows": 4802,
+          "sha256": "c34eb74a81227ae2623971956c6f70062f1069082dc3b2b194a4cea8da646b8f"
+        },
+        "identical": true
+      },
+      "summary_alleles": {
+        "saved": {
+          "rows": 9604,
+          "sha256": "c66f9c155dce052089517a8815ee1ac2d8f93538dcb89632a5767c668ca6d8c8"
+        },
+        "rerun": {
+          "rows": 9604,
+          "sha256": "c66f9c155dce052089517a8815ee1ac2d8f93538dcb89632a5767c668ca6d8c8"
+        },
+        "identical": true
+      }
+    },
+    "all_data_match": true,
+    "summary_first_difference": null
+  }
+]

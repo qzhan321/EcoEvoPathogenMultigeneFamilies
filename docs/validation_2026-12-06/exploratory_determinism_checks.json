@@ -1,0 +1,205 @@
+{
+  "stage": "exploratory_before_final_compiler_order_restoration",
+  "results": [
+    {
+      "num": 60101,
+      "platform": "Linux-3.10.0-1160.76.1.el7.x86_64-x86_64-with-centos-7.9.2009-Core",
+      "runs": {
+        "old_default": {
+          "matches_saved_summary": false,
+          "first_difference": [
+            [
+              41820,
+              0,
+              56,
+              56,
+              3,
+              526,
+              1,
+              60,
+              3,
+              1
+            ],
+            [
+              41820,
+              0,
+              56,
+              56,
+              2,
+              529,
+              1,
+              60,
+              2,
+              1
+            ]
+          ]
+        },
+        "old_override": {
+          "matches_saved_summary": false,
+          "first_difference": [
+            [
+              41820,
+              0,
+              56,
+              56,
+              3,
+              526,
+              1,
+              60,
+              3,
+              1
+            ],
+            [
+              41820,
+              0,
+              56,
+              56,
+              2,
+              529,
+              1,
+              60,
+              2,
+              1
+            ]
+          ]
+        },
+        "new_a": {
+          "matches_saved_summary": false,
+          "first_difference": [
+            [
+              41820,
+              0,
+              56,
+              56,
+              3,
+              526,
+              1,
+              60,
+              3,
+              1
+            ],
+            [
+              41820,
+              0,
+              56,
+              56,
+              2,
+              529,
+              1,
+              60,
+              2,
+              1
+            ]
+          ]
+        },
+        "new_b": {
+          "matches_saved_summary": false,
+          "first_difference": [
+            [
+              41820,
+              0,
+              56,
+              56,
+              3,
+              526,
+              1,
+              60,
+              3,
+              1
+            ],
+            [
+              41820,
+              0,
+              56,
+              56,
+              2,
+              529,
+              1,
+              60,
+              2,
+              1
+            ]
+          ]
+        }
+      },
+      "new_self_repeatable": true,
+      "old_seed_override_equivalent": true,
+      "old_and_new_same_node": true
+    },
+    {
+      "num": 40101,
+      "platform": "Linux-3.10.0-1160.76.1.el7.x86_64-x86_64-with-centos-7.9.2009-Core",
+      "runs": {
+        "old_default": {
+          "matches_saved_summary": false,
+          "first_difference": [
+            [
+              23370,
+              0,
+              98,
+              98,
+              5,
+              560,
+              23,
+              109,
+              5,
+              6
+            ],
+            [
+              23370,
+              0,
+              100,
+              100,
+              6,
+              537,
+              24,
+              109,
+              6,
+              7
+            ]
+          ]
+        },
+        "old_override": {
+          "matches_saved_summary": false,
+          "first_difference": [
+            [
+              23370,
+              0,
+              98,
+              98,
+              5,
+              560,
+              23,
+              109,
+              5,
+              6
+            ],
+            [
+              23370,
+              0,
+              100,
+              100,
+              6,
+              537,
+              24,
+              109,
+              6,
+              7
+            ]
+          ]
+        },
+        "new_a": {
+          "matches_saved_summary": true,
+          "first_difference": null
+        },
+        "new_b": {
+          "matches_saved_summary": true,
+          "first_difference": null
+        }
+      },
+      "new_self_repeatable": true,
+      "old_seed_override_equivalent": true,
+      "old_and_new_same_node": false
+    }
+  ]
+}

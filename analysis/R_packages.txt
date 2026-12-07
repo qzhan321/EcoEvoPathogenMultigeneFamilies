@@ -1,0 +1,12 @@
+RSQLite
+colorspace
+cowplot
+dplyr
+ggh4x
+ggplot2
+ggpubr
+ggsci
+patchwork
+reshape2
+scales
+tidyr

@@ -1,0 +1,210 @@
+[
+  {
+    "script": "analysis/scenario01/scenario01_summarize_gene_type_sharing_part01.R",
+    "exit_code": 0,
+    "source_sha256": "a9cef1d27f71f23e5861f915f27f7326e137761b8a1ca2ea10077a5a8d4573a9",
+    "test_log_name": "scenario01_summarize_gene_type_sharing_part01.log"
+  },
+  {
+    "script": "analysis/scenario01/scenario01_summarize_gene_type_sharing_part02.R",
+    "exit_code": 0,
+    "source_sha256": "7e1a1b9b497430aa5b8492334599e1dae5256e601e8a17ccbd898877db54022c",
+    "test_log_name": "scenario01_summarize_gene_type_sharing_part02.log"
+  },
+  {
+    "script": "analysis/scenario01/scenario01_summarize_gene_type_sharing_part03.R",
+    "exit_code": 0,
+    "source_sha256": "0695b6833c867c3f66cf1f94fd706b32e041fdc5ad232aaa72cce3f52b887085",
+    "test_log_name": "scenario01_summarize_gene_type_sharing_part03.log"
+  },
+  {
+    "script": "analysis/scenario01/scenario01_summarize_host_immunity_part01.R",
+    "exit_code": 0,
+    "source_sha256": "4d110263acf952c7a3d1044705f4253c6caa6f44af0db4a02cd021228a5a233e",
+    "test_log_name": "scenario01_summarize_host_immunity_part01.log"
+  },
+  {
+    "script": "analysis/scenario01/scenario01_summarize_host_immunity_part02.R",
+    "exit_code": 0,
+    "source_sha256": "e79d6ca4c7d8ccca2409fb95299844328d9ea7cd40c7f38efd16ffef521b8590",
+    "test_log_name": "scenario01_summarize_host_immunity_part02.log"
+  },
+  {
+    "script": "analysis/scenario01/scenario01_summarize_host_immunity_part03.R",
+    "exit_code": 0,
+    "source_sha256": "6ead0e410ddbb9e784df2da07ef73ef4fa23ef59cf53fa0c0e16a15504707436",
+    "test_log_name": "scenario01_summarize_host_immunity_part03.log"
+  },
+  {
+    "script": "analysis/scenario01/scenario01_summarize_trait_means_and_variances_part01.R",
+    "exit_code": 0,
+    "source_sha256": "bac84993524477b6e728bab2e9f0146dacd04a56c85d7e8f7794f927ca3f2651",
+    "test_log_name": "scenario01_summarize_trait_means_and_variances_part01.log"
+  },
+  {
+    "script": "analysis/scenario01/scenario01_summarize_trait_means_and_variances_part02.R",
+    "exit_code": 0,
+    "source_sha256": "585a1dc931c49ac7c8e5d0e95e57db337078125494f72e5e33cf3777a187a1c3",
+    "test_log_name": "scenario01_summarize_trait_means_and_variances_part02.log"
+  },
+  {
+    "script": "analysis/scenario01/scenario01_summarize_trait_means_and_variances_part03.R",
+    "exit_code": 0,
+    "source_sha256": "7f6bf3df021ce6b3b58fe2acc0ecff4d735624c44b4b498ad3c6fcc65b3fd5c4",
+    "test_log_name": "scenario01_summarize_trait_means_and_variances_part03.log"
+  },
+  {
+    "script": "analysis/scenario02/scenario02_summarize_group_composition_and_fitness_part01.R",
+    "exit_code": 0,
+    "source_sha256": "da8cf5c41ec4cfb5ffea42d50a9c69396115d2c3d2574171e81ac7266481962d",
+    "test_log_name": "scenario02_summarize_group_composition_and_fitness_part01.log"
+  },
+  {
+    "script": "analysis/scenario02/scenario02_summarize_group_composition_and_fitness_part02.R",
+    "exit_code": 0,
+    "source_sha256": "499ad7e82b3833e02dcbb304ffffe76cc29d5a59632295564c4c6ba851a320c3",
+    "test_log_name": "scenario02_summarize_group_composition_and_fitness_part02.log"
+  },
+  {
+    "script": "analysis/scenario02/scenario02_summarize_group_composition_and_fitness_part03.R",
+    "exit_code": 0,
+    "source_sha256": "d1fc43b9b441d8db5434ce3a1b71ec21630b3e27488c38f7a7bcfd91289da489",
+    "test_log_name": "scenario02_summarize_group_composition_and_fitness_part03.log"
+  },
+  {
+    "script": "analysis/scenario02/scenario02_summarize_host_immunity_by_gene_group.R",
+    "exit_code": 0,
+    "source_sha256": "8ee5311fbef96abff175703e3567cc7a6f0880606bde6ab70b51069b2e56437a",
+    "test_log_name": "scenario02_summarize_host_immunity_by_gene_group.log"
+  },
+  {
+    "script": "analysis/scenario03/scenario03_summarize_group_composition_and_recombination_part01.R",
+    "exit_code": 0,
+    "source_sha256": "a0fae6c6c4e13f978737c303f2f4c01912807a684f5ec09577e6d0199c2462ea",
+    "test_log_name": "scenario03_summarize_group_composition_and_recombination_part01.log"
+  },
+  {
+    "script": "analysis/scenario03/scenario03_summarize_group_composition_and_recombination_part02.R",
+    "exit_code": 0,
+    "source_sha256": "872ff6e742a7ca6b6d09d6ccfcc9664bf011a336a5a63a49c331c235eb74dd62",
+    "test_log_name": "scenario03_summarize_group_composition_and_recombination_part02.log"
+  },
+  {
+    "script": "analysis/scenario03/scenario03_summarize_group_composition_and_recombination_part03.R",
+    "exit_code": 0,
+    "source_sha256": "8a3cdbfd89cf4a5f31757229fefb1f61387591151ead1b96e6c01469dd719add",
+    "test_log_name": "scenario03_summarize_group_composition_and_recombination_part03.log"
+  },
+  {
+    "script": "analysis/scenario03/scenario03_summarize_host_immunity_part01.R",
+    "exit_code": 0,
+    "source_sha256": "2653c5deac9768b76b46b81c3e062296d2ee336cc9f15c94bbdeee7f4ec13417",
+    "test_log_name": "scenario03_summarize_host_immunity_part01.log"
+  },
+  {
+    "script": "analysis/scenario03/scenario03_summarize_host_immunity_part02.R",
+    "exit_code": 0,
+    "source_sha256": "6f2f31d39127c9d033675a61b461de8fd268f637a1c20d379491596fbd13918b",
+    "test_log_name": "scenario03_summarize_host_immunity_part02.log"
+  },
+  {
+    "script": "analysis/scenario03/scenario03_summarize_host_immunity_part03.R",
+    "exit_code": 0,
+    "source_sha256": "09a5881febf4edfd298ac5180bf7216a249619bbe8fdca043c5e7d5d33a78528",
+    "test_log_name": "scenario03_summarize_host_immunity_part03.log"
+  },
+  {
+    "script": "analysis/scenario04/scenario04_summarize_group_composition_and_fitness_part01.R",
+    "exit_code": 0,
+    "source_sha256": "a6c46eebdb028f723a44b571476a2f8f855aa48edd407d69631566bf95c0513f",
+    "test_log_name": "scenario04_summarize_group_composition_and_fitness_part01.log",
+    "rerun_after_scenario04_source_correction": true
+  },
+  {
+    "script": "analysis/scenario04/scenario04_summarize_group_composition_and_fitness_part02.R",
+    "exit_code": 0,
+    "source_sha256": "1ca18cd06702ca3e7969f07c56e0d2e16b37c618265e2b53e7172bda0d7a7fe0",
+    "test_log_name": "scenario04_summarize_group_composition_and_fitness_part02.log",
+    "rerun_after_scenario04_source_correction": true
+  },
+  {
+    "script": "analysis/scenario04/scenario04_summarize_group_composition_and_fitness_part03.R",
+    "exit_code": 0,
+    "source_sha256": "32fbdae15f3b4fd23141198c9695a564cdabfafa49159616dac3825f22c5bf35",
+    "test_log_name": "scenario04_summarize_group_composition_and_fitness_part03.log",
+    "rerun_after_scenario04_source_correction": true
+  },
+  {
+    "script": "analysis/scenario04/scenario04_summarize_immunity_by_functional_gene_group_part01.R",
+    "exit_code": 0,
+    "source_sha256": "367675e0b2cfc5a9f1cc8279b5a8c988ecfd49bdfa92aba20060a457baa066ad",
+    "test_log_name": "scenario04_summarize_immunity_by_functional_gene_group_part01.log"
+  },
+  {
+    "script": "analysis/scenario04/scenario04_summarize_immunity_by_functional_gene_group_part02.R",
+    "exit_code": 0,
+    "source_sha256": "4cf121b49f514732c945a630db57411993a8c1d6e96181f41c4ecbee4b8acd28",
+    "test_log_name": "scenario04_summarize_immunity_by_functional_gene_group_part02.log"
+  },
+  {
+    "script": "analysis/scenario04/scenario04_summarize_immunity_by_functional_gene_group_part03.R",
+    "exit_code": 0,
+    "source_sha256": "247503ef1d1e3d93679466da7d48b39ec8788d961b4801afebbd1c6d2d4e937f",
+    "test_log_name": "scenario04_summarize_immunity_by_functional_gene_group_part03.log"
+  },
+  {
+    "script": "analysis/figure05/scenario01_summarize_allele_sharing_part01.R",
+    "exit_code": 0,
+    "source_sha256": "4323ed779eb4a75c2c3f8c8c6c01d7c332752f22b757e97079e4d03487e7787a",
+    "test_log_name": "scenario01_summarize_allele_sharing_part01.log"
+  },
+  {
+    "script": "analysis/figure05/scenario01_summarize_allele_sharing_part02.R",
+    "exit_code": 0,
+    "source_sha256": "14332b64769bc35179d40525fbccdf68182bc647bfa878c1a7080467a7e3063a",
+    "test_log_name": "scenario01_summarize_allele_sharing_part02.log"
+  },
+  {
+    "script": "analysis/figure05/scenario01_summarize_allele_sharing_part03.R",
+    "exit_code": 0,
+    "source_sha256": "4924f77c2e5b88f222e2cc32bac48baa34b8c312944fa54919e71de9d7650ba8",
+    "test_log_name": "scenario01_summarize_allele_sharing_part03.log"
+  },
+  {
+    "script": "analysis/figure05/scenario04_summarize_allele_sharing_part01.R",
+    "exit_code": 0,
+    "source_sha256": "cebba5640092f5cfdaf0a2685e0e7fabe4f22fcdc584ab6ee110c5fc8b8992d0",
+    "test_log_name": "scenario04_summarize_allele_sharing_part01.log"
+  },
+  {
+    "script": "analysis/figure05/scenario04_summarize_allele_sharing_part02.R",
+    "exit_code": 0,
+    "source_sha256": "7e5924399d4a406291d61713d4612c0560da066bf7b2f3ab5f4602caf2d2bc93",
+    "test_log_name": "scenario04_summarize_allele_sharing_part02.log"
+  },
+  {
+    "script": "analysis/figure05/scenario04_summarize_allele_sharing_part03.R",
+    "exit_code": 0,
+    "source_sha256": "157e1cef2d0c35e3e81113ef7bfe3f6370d8d9cb5382ac33b54c5b3e8473fb90",
+    "test_log_name": "scenario04_summarize_allele_sharing_part03.log"
+  },
+  {
+    "script": "analysis/figure05/figure05_calculate_group_susceptibility.R",
+    "exit_code": 0,
+    "source_sha256": "d3df372ae3cba9fa22588776828f9f852d9659c6498d9507571f30cad50c29a5",
+    "test_log_name": "figure05_calculate_group_susceptibility.log"
+  },
+  {
+    "script": "analysis/figure05/figure05_calculate_final_gene_group_abundance.R",
+    "exit_code": 0,
+    "source_sha256": "6f76103af1c06ea497cd3703028db5c67e288bfb8b5678ff9b65994a51871d65",
+    "test_log_name": "figure05_calculate_final_gene_group_abundance.log"
+  },
+  {
+    "script": "analysis/figure05/figure05_compile_trait_variance_and_sharing.R",
+    "exit_code": 0,
+    "source_sha256": "bc41b44bf182c84d082bd98dec98093fe7a80bcfabd8c5045c31624325f261c4",
+    "test_log_name": "figure05_compile_trait_variance_and_sharing.log",
+    "rerun_after_scenario04_source_correction": true
+  }
+]

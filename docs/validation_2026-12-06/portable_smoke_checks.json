@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "1",
+    "summary_rows": 26,
+    "sampled_infections": 31,
+    "database": "scenario_1/outputs/smoke.sqlite"
+  },
+  {
+    "scenario": "2-strong",
+    "summary_rows": 26,
+    "sampled_infections": 28,
+    "database": "scenario_2-strong/outputs/smoke.sqlite"
+  },
+  {
+    "scenario": "2-weak",
+    "summary_rows": 26,
+    "sampled_infections": 25,
+    "database": "scenario_2-weak/outputs/smoke.sqlite"
+  },
+  {
+    "scenario": "3",
+    "summary_rows": 26,
+    "sampled_infections": 25,
+    "database": "scenario_3/outputs/smoke.sqlite"
+  },
+  {
+    "scenario": "4",
+    "summary_rows": 26,
+    "sampled_infections": 22,
+    "database": "scenario_4/outputs/smoke.sqlite"
+  }
+]

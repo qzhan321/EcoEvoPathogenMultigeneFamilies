@@ -1,0 +1,247 @@
+{
+  "status": "passed",
+  "archive_tested_sha256": "7042500501b508ada20ed8eeca068a77b34100744a0313b712fd25542b940ec6",
+  "checked_files_before_and_after": 1146,
+  "plot_scripts_completed": 9,
+  "pdfs_created": 10,
+  "duration_seconds": 38.76,
+  "test_directory": "/private/tmp/ecoevo-packaged-data-test.ehstwk09",
+  "code_directory": "/private/tmp/ecoevo-panel-labels.izo4o798/code",
+  "figures": [
+    {
+      "path": "10-31-2026/PinvVarianceGroup1Genesn.pdf",
+      "bytes": 19850,
+      "sha256": "f88385aaaf1a544993cd2eb92b2386344e8a43bc24a8233fd58d904aef13f0d7"
+    },
+    {
+      "path": "fixedFitnessDiffAloneNoInnovation/seasonal/semi-open/10-31-2026/patchwork/fixedFitnessDiffAloneNoInnovation.pdf",
+      "bytes": 101627,
+      "sha256": "eaebd731800e20566b155cf783b79b5679cd4b6ae7ee93d3c06b58673818da72"
+    },
+    {
+      "path": "fixedFitnessDiffAloneNoInnovation/seasonal/semi-open/10-31-2026/patchwork/supp.pdf",
+      "bytes": 31532,
+      "sha256": "c149bcb4b791ca17946692bf298a2fdcd179fd0612dd425a0f59321c626217c5"
+    },
+    {
+      "path": "fixedFitnessVsFastRecombination/seasonal/semi-open/10-31-2026/patchwork/fixedFitnessVsFastRecombination.pdf",
+      "bytes": 89185,
+      "sha256": "9298eb774fc79a4c1a2f9a6693fc0cba348843ae23b1b40355437063037fe0f5"
+    },
+    {
+      "path": "fixedFitnessVsFastRecombination/seasonal/semi-open/10-31-2026/patchwork/supp.pdf",
+      "bytes": 21585,
+      "sha256": "d3b6ec389b813a093e22b542a9821288f5043f124a28d90e52e2bdbc1b6a79d3"
+    },
+    {
+      "path": "notradeoff/seasonal/semi-open/10-31-2026/PTSVariance/PTSVariance.pdf",
+      "bytes": 32550,
+      "sha256": "c5bfa1ff64b0f30e356b274412a9bb04a488faa87c5d3a6a7d902a0c3a74699c"
+    },
+    {
+      "path": "notradeoff/seasonal/semi-open/10-31-2026/aveImmVariance/competitionVariance.pdf",
+      "bytes": 32838,
+      "sha256": "472673f25e3ec237313b0fb12d3b8b764668fecc365f237ff48b7c771c5836f1"
+    },
+    {
+      "path": "notradeoff/seasonal/semi-open/10-31-2026/patchwork/notradeoff.pdf",
+      "bytes": 80604,
+      "sha256": "b5e24520be84574ae9ed172b0edf4a8e7c99bda8f6e50eff2655f0cdda8dfa8f"
+    },
+    {
+      "path": "recombinationLoadAlone/seasonal/semi-open/10-31-2026/patchwork/recombinationLoadAlone.pdf",
+      "bytes": 43581,
+      "sha256": "7215c16e3777c106da6ffbbf6eed674ba736ef73ecdb3ff4dca3987660ed1802"
+    },
+    {
+      "path": "recombinationLoadAlone/seasonal/semi-open/10-31-2026/patchwork/supp.pdf",
+      "bytes": 12406,
+      "sha256": "75340d889ce339bc99708d500a8110b471c48dbe57d328493a7d61cc47f3adfa"
+    }
+  ],
+  "scope": "Successful plot execution and intact archive inputs; final manuscript artwork identity not established.",
+  "panel_letter_checks": [
+    {
+      "figure": "Figure 5",
+      "file": "10-31-2026/PinvVarianceGroup1Genesn.pdf",
+      "letters": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "all_tags_bold_and_within_page": true,
+      "tag_positions": [
+        {
+          "tag": "a",
+          "left": 16,
+          "top": 19,
+          "bold": true
+        },
+        {
+          "tag": "b",
+          "left": 363,
+          "top": 19,
+          "bold": true
+        },
+        {
+          "tag": "c",
+          "left": 738,
+          "top": 19,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "figure": "Figure 2",
+      "file": "fixedFitnessDiffAloneNoInnovation/seasonal/semi-open/10-31-2026/patchwork/fixedFitnessDiffAloneNoInnovation.pdf",
+      "letters": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "all_tags_bold_and_within_page": true,
+      "tag_positions": [
+        {
+          "tag": "a",
+          "left": 17,
+          "top": 17,
+          "bold": true
+        },
+        {
+          "tag": "b",
+          "left": 16,
+          "top": 226,
+          "bold": true
+        },
+        {
+          "tag": "c",
+          "left": 17,
+          "top": 473,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "figure": "S5",
+      "file": "fixedFitnessDiffAloneNoInnovation/seasonal/semi-open/10-31-2026/patchwork/supp.pdf",
+      "letters": {
+        "a": 1,
+        "b": 1
+      },
+      "all_tags_bold_and_within_page": true,
+      "tag_positions": [
+        {
+          "tag": "a",
+          "left": 17,
+          "top": 18,
+          "bold": true
+        },
+        {
+          "tag": "b",
+          "left": 16,
+          "top": 341,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "figure": "Figure 4",
+      "file": "fixedFitnessVsFastRecombination/seasonal/semi-open/10-31-2026/patchwork/fixedFitnessVsFastRecombination.pdf",
+      "letters": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "all_tags_bold_and_within_page": true,
+      "tag_positions": [
+        {
+          "tag": "a",
+          "left": 17,
+          "top": 17,
+          "bold": true
+        },
+        {
+          "tag": "b",
+          "left": 16,
+          "top": 231,
+          "bold": true
+        },
+        {
+          "tag": "c",
+          "left": 17,
+          "top": 482,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "figure": "Figure 1",
+      "file": "notradeoff/seasonal/semi-open/10-31-2026/patchwork/notradeoff.pdf",
+      "letters": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "all_tags_bold_and_within_page": true,
+      "tag_positions": [
+        {
+          "tag": "a",
+          "left": 16,
+          "top": 17,
+          "bold": true
+        },
+        {
+          "tag": "b",
+          "left": 233,
+          "top": 17,
+          "bold": true
+        },
+        {
+          "tag": "c",
+          "left": 16,
+          "top": 414,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "figure": "Figure 3",
+      "file": "recombinationLoadAlone/seasonal/semi-open/10-31-2026/patchwork/recombinationLoadAlone.pdf",
+      "letters": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "all_tags_bold_and_within_page": true,
+      "tag_positions": [
+        {
+          "tag": "a",
+          "left": 17,
+          "top": 18,
+          "bold": true
+        },
+        {
+          "tag": "b",
+          "left": 16,
+          "top": 281,
+          "bold": true
+        },
+        {
+          "tag": "c",
+          "left": 17,
+          "top": 533,
+          "bold": true
+        }
+      ]
+    }
+  ],
+  "panel_letter_files_passed": 6,
+  "tested_payload_manifest_sha256": "81a1b69f10dd65c1b4a79d921f8d7a00e6c583099724c7ce58d27dcb2fa79fed",
+  "tested_wrapper_sha256": "3a76b174a8a9d3c010f5a971cc2f41d81234fcf562a96ea203b3acd019555e07",
+  "processed_source_files_verified": 54,
+  "final_archive_note": "Fresh extraction of the updated compatible-code manifest passed all nine plotting entry points. The six labelled figures each contain exactly the expected panel letters. Numerical input payload and wrapper hashes identify the tested contents; documentation and validation metadata are finalized afterward.",
+  "final_archive_sha256": "4d10b46827f4bb4cd14de4a72f2c9121c7746e8fa217c3a74fae5b73ebcbeb5f",
+  "final_archive_bytes": 171188952,
+  "final_archive_files_verified": 1147,
+  "archive_payload_verified_unchanged_since_plot_test": true
+}

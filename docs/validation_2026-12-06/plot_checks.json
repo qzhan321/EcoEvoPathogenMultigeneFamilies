@@ -1,0 +1,65 @@
+[
+  {
+    "figure": "Figure 1",
+    "exit_code": 0,
+    "script": "plots/main/figure01_scenario01_no_tradeoff.R",
+    "test_log_name": "figure01_scenario01_no_tradeoff.log",
+    "source_sha256": "b07e02643e0cddd2e43e99028bffac19a82672d4bedbc1040d5b91b97ca79149"
+  },
+  {
+    "figure": "Figure 5",
+    "exit_code": 0,
+    "script": "plots/main/figure05_invasion_probability_and_trait_variance.R",
+    "test_log_name": "figure05_invasion_probability_and_trait_variance.log",
+    "source_sha256": "d404f731d422ec0bed88723e201c7962aa5976790da4c28e46dd26c685761ee6"
+  },
+  {
+    "figure": "Supplementary Figures S3 and S4",
+    "exit_code": 0,
+    "script": "plots/supplementary/figures_s03_s04_scenario01_trait_variance.R",
+    "test_log_name": "figures_s03_s04_scenario01_trait_variance.log",
+    "source_sha256": "cb4013c7c6e732010fb10036a196866ed2dbd7d1a2d62e5e1f57c761adac847b"
+  },
+  {
+    "figure": "Supplementary Figure S5",
+    "exit_code": 0,
+    "script": "plots/supplementary/figure_s05_scenario02_tradeoff_strength.R",
+    "test_log_name": "figure_s05_scenario02_tradeoff_strength.log",
+    "source_sha256": "0df5238ba6524e42f782d041425ed92da21d1440623c1e5decf3201e926f7a5a"
+  },
+  {
+    "figure": "Supplementary Figure S6",
+    "exit_code": 0,
+    "script": "plots/supplementary/figure_s06_scenario03_host_immunity.R",
+    "test_log_name": "figure_s06_scenario03_host_immunity.log",
+    "source_sha256": "38cd56530e5c313234f22a2043d6b139ac678547c9d5798f5d62ebc2f7209073"
+  },
+  {
+    "figure": "Supplementary Figure S7",
+    "exit_code": 0,
+    "script": "plots/supplementary/figure_s07_scenario04_immunity_by_gene_group.R",
+    "test_log_name": "figure_s07_scenario04_immunity_by_gene_group.log",
+    "source_sha256": "7d9e4cd5075ee1f3600eb33b1641f745eeb31359a68ca1a47b7f724156987828"
+  },
+  {
+    "figure": "Figure 2",
+    "script": "plots/main/figure02_scenario02_weak_tradeoff.R",
+    "exit_code": 0,
+    "test_log_name": "figure02_scenario02_weak_tradeoff.log",
+    "source_sha256": "dc768d2cb532e25f554af71edbf77f1f002ed2d861a95a7a26e9be42083b7fa4"
+  },
+  {
+    "figure": "Figure 3",
+    "script": "plots/main/figure03_scenario03_recombination_load.R",
+    "exit_code": 0,
+    "test_log_name": "figure03_scenario03_recombination_load.log",
+    "source_sha256": "0746aefcadcac52c077526fb45ab990f2dc347d208b85be05df7aabbe0085a27"
+  },
+  {
+    "figure": "Figure 4",
+    "script": "plots/main/figure04_scenario04_fitness_recombination_tradeoff.R",
+    "exit_code": 0,
+    "test_log_name": "figure04_scenario04_fitness_recombination_tradeoff.log",
+    "source_sha256": "af33a4e655b3fb902760070f49b66ec205e451d1b65fa9a72821d51fdc4cce90"
+  }
+]

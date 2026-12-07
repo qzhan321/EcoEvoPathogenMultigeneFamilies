@@ -1,0 +1,43 @@
+# macOS and editor/session metadata
+.DS_Store
+._*
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
+xcuserdata/
+*.xcuserstate
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Slurm logs and analysis transcripts
+*.out
+*.err
+*.log
+*.Rout
+Rplots.pdf
+
+# SQLite simulation output, journals, and checkpoints
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Compiled model artifacts; keep C/C++ and bundled SQLite sources
+*.o
+*.a
+*.so
+*.dylib
+*.dSYM/
+/ABM/*/build/
+
+# Default generated data and figure locations
+/data/raw/
+/data/processed/
+/results/figures/
+
+# Parameter CSVs, source scripts, original run-input archives, and
+# deliberately collected figure-supporting data remain eligible for tracking.
