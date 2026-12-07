@@ -96,9 +96,9 @@ two loci, two host populations, and a 360-day year.
 
 Genes store `upsGroup`, `is_functional`, `recombRate`, `avTransRate`,
 and `dur`, as well as their allele vector and origin metadata. The stored
-group labels 0 and 1 correspond to manuscript groups 1 and 2. They encode
-hypothesized trait groups; their correspondence with biological ups groups
-is a model hypothesis.
+group labels 0 and 1 correspond to manuscript groups 1 and 2. Group labels
+refer to the trait classes defined in each scenario, which we use to explore
+hypotheses about differences between upsA and upsB/C.
 
 For directly assigned traits, `avTransRate` is functionality multiplied by
 the group's `FUNCTION_CATEGORY`, and `dur` is functionality multiplied by
