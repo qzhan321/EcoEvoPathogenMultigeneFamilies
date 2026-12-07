@@ -124,6 +124,13 @@ generated ten quantitative figure PDFs. See the
 three restored replay seeds. The data are kept outside Git; public deposit and
 the final code-release reference are pending.
 
+The currently prepared data archive records code checksums from
+[`41bef4c`](https://github.com/qzhan321/EcoEvoPathogenMultigeneFamilies/tree/41bef4c21b4b55154e72a867dbf71f49f443c56a),
+including the earlier README files. Use a separate checkout of that commit
+with the archive's reproduction wrapper until its compatible-code manifest is
+refreshed for the final release. The subsequent model-guide revisions change
+documentation only.
+
 New input generation draws fresh random seeds. Reproducing individual published
 stochastic realizations requires their original input files and seeds.
 [The source manifest](analysis/SOURCE_MANIFEST.csv) records the original locations
@@ -171,7 +178,8 @@ the inputs, build logs, and outputs.
 
 ## Attribution
 
-The model extends earlier malaria *var*-gene simulation code. The inherited
-[model documentation](ABM/standard/README.md) preserves the original description
-and attribution to Ed Baskerville. The [model overview](ABM/README.md) explains
-the two variants used here and the historical executable names in those documents.
+The model extends earlier malaria *var*-gene simulation code. The
+[model guide](ABM/standard/README.md) describes the implemented biology,
+transmission, inputs, and outputs while preserving the original model lineage
+and attribution to Ed Baskerville. The [model overview](ABM/README.md) maps the
+two variants to manuscript scenarios and launchers.

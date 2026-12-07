@@ -1,385 +1,225 @@
-# varmodel2
-
-Ed Baskerville
-
-Last update: 2 November 2017
-
-This code implements a model of malaria var gene evolution within an individual-based disease transmission model.
-Malaria strains are represented as unordered sets of var genes, which are in turn composed of abstract loci.
-A number of alleles can appear at each locus, and the allelic composition of a gene across loci governs immune dynamics in the host.
-Individual hosts are infected by strains, and infections can be transmitted between hosts.
-Each infection expresses a single var gene at a time, and the sequence of expressions is explicitly represented in the simulation.
-The simulation also includes immigration of new strains into the population, recombination during transmission and during an infection, and mutation.
-
-The simulation is modeled as a sequence of discrete events (state changes) that happen in continuous time.
-
-## Building and running: cheat sheet
-
-1. Create a parameters file in Python (`params.py`) format, or generate one (or many) in JSON format (`params.json`).
-
-2. Build the code using the specified parameters into run directory `rundir`:
-
-```sh
-path/to/varmodel2/build.py -p params.py -d rundir
-```
-
-3. Run the model:
-
-```sh
-cd rundir
-bin/varmodel2
-```
-
-If you want to specify a different random seed without recompiling the model, just do:
-
-```sh
-bin/varmodel 1234
-```
-
-## Saving and loading checkpoints
-
-Checkpoints—a complete representation of model state—are saved in a SQLite database representation.
-If `SAVE_TO_CHECKPOINT` is on, then checkpoints are saved to `CHECKPOINT_SAVE_FILENAME` every `CHECKPOINT_SAVE_PERIOD` units of simulation time.
-
-To restore from a checkpoint, build the model using `LOAD_FROM_CHECKPOINT` active and `CHECKPOINT_LOAD_FILENAME` set to the checkpoint (making sure to include double-quotes in the filename string, as described in "Setting up parameters" below).
-
-## Building and running the model: details
-
-### Each run lives in a separate working directory
-
-The code is designed to be used with a fresh working directory for each run that contains output as well as the compiled model, source code, and generated source code.
-The file `parameters.hpp` is generated before compilation from a file containing parameter values in either Python or JSON format.
-Storing a copy of the code with each run ensures that you know exactly what version of the code and what parameter values were used to generate a set of outputs.
-
-One exception: if you do replicates with the same parameter values, it is possible to do multiple runs with different random seeds using the same compiled model.
-
-### Setting up parameters
-
-To do an individual run, first set up a parameter file as a simple Python file (module).
-An example is provided in `parameters-example.py`.
-
-This does not require you to know much Python; parameter values are simply assigned to variable names.
-The parameter names should match variables defined in `src/parameters.hpp.template`, and the values should match the appropriate type: e.g., floating-point numbers for `double`; integers for `int64_t` and `uint64_t`; lists for `array`; etc.
-
-When you build the model, parameter values are inserted directly into `parameters.hpp.template` to create `parameters.hpp`.
-
-E.g., since `parameters.hpp.template` contains the line
-
-```cpp
-const double {P_IMMIGRATION_INCLUDES_NEW_GENES};
-```
-
-a parameters file, e.g., `myparameters.py`, must contain a line like
-
-```python
-P_IMMIGRATION_INCLUDES_NEW_GENES = 0.5
-```
-
-which will result in the following line in the generated file `parameters.hpp`:
-
-```python
-const double P_IMMIGRATION_INCLUDES_NEW_GENES = 0.5;
-```
-
-Strings are passed verbatim—without quotation marks—which enables the use of both enumerated (`enum`) types and strings.
-
-E.g., if you want to pass an `enum` value, use a regular Python string:
-
-```python
-SELECTION_MODE = 'SPECIFIC_IMMUNITY'
-```
-
-which yields
-
-```cpp
-const SelectionMode SELECTION_MODE = SPECIFIC_IMMUNITY;
-```
-
-and if you want to pass a string value, add double-quote (`"`) marks inside the string:
-
-```python
-SAMPLE_DB_FILENAME = '"output_samples.sqlite"'
-```
-
-which yields
-
-```cpp
-const std::string SAMPLE_DB_FILENAME = "output_samples.sqlite";
-```
-
-to specify a string, with inner quotation marks.
-
-You can also write parameter files in JSON format, e.g.:
-
-```javascript
-{
-    // ...
-    "SAMPLE_DB_FILENAME" : "\"output_samples.sqlite\"",
-    "SELECTION_MODE" : "SPECIFIC_IMMUNITY",
-    "P_IMMIGRATION_INCLUDES_NEW_GENES" : 0.5,
-    // ...
-}
-```
-
-This is most useful as an output format for parameter sweep scripts that generate many parameter files.
-
-### Building the model
-
-To build the code with the specified parameters, do:
-
-```sh
-path/to/varmodel2/build.py -p params.py -d rundir
-```
-
-This will do the following things:
-
-* Generate the file `rundir/generated/parameters.hpp` by inserting values from `params.py`
-* Generate `rundir/generated/*Manager.*` files, which contain code to manage objects of different types and save/load them to checkpoint databases
-* If all goes well, compile the model into `rundir/bin/varmodel2`.
-
-### Running the model
-
-You can now run the model via:
-
-```sh
-cd rundir
-./bin/varmodel2
-```
-
-which will generate an output database in SQLite format based on the parameter `SAMPLE_DB_FILENAME`, and will periodically write checkpoints to `CHECKPOINT_SAVE_FILENAME` if checkpointing is on.
-
-## Model specification
-
-### Overview of structure
-
-In this model, hosts carry infections of different strains of the malaria parasite.
-
-Strains are composed of a collection of `N_GENES_PER_STRAIN` var genes.
-Strain identity is defined by this collection independent of order.
-Although unlikely, the same gene may occur multiple times in a strain.
-
-Genes are composed of `N_LOCI` loci.
-At the outset, each locus `i` has one of `N_ALLELES_INITIAL[i]` possible values, indexed from `0` to `N_ALLELES_INITIAL[i] - 1`.
-Mutation events create new alleles, so the number of distinct alleles at each locus can increase over time.
-
-At any time, hosts may be infected multiple times by the same or different strains.
-Each infection defines a sequence of expression of var genes by a strain.
-The order of expression is randomized distinctly for each infection.
-
-Hosts have an immune history, the details of which depend on the immune selection model being used.
-
-### A discrete-event, continuous-time model
-
-The simulation consists of a sequence of discrete events occurring in continuous time.
-Conceptually, the state of a model consists of the collection of hosts, some of whom contain infections, along with a single *event queue* consisting of events that will occur in the future at specified times.
-The simulation progresses by looking at the event on the queue with the lowest time, advancing the clock to that time, and then executing the state change corresponding to that event.
-State changes will typically modify both host/infection state as well as the set of future events.
-
-In Pythonic pseudo-code, the entire simulation looks approximately like this:
-
-```python
-now = 0.0
-queue = initialize_event_queue()
-while queue.next_event_time() <= T_END:
-    event_time, event = queue.pop_next_event()
-    now = event_time
-    execute_event(event)
-```
-
-In fact, in order to avoid language features that might be confusing to users unfamiliar with C++, this version of the code implements the event queue as *multiple* event queues, one for each type of event.
-First, the code looks across all event queues to find the one with the lowest next event time.
-Then, it executes just that single event.
-
-Event queues are implemented as indexed priority heaps, as in the [next-reaction method by Gibson and Bruck](https://scholar.google.com/scholar?cluster=16469525020041545503) (see "Event queue implementation", below).
-
-Most events in the simulation are modeled as Poisson processes, so the times associated with those events on the queue are probabilistic realizations: specifically, times are drawn from an exponential distribution.
-If a state change causes the underlying rate of the event's Poisson process to change, the time will be re-drawn using the new rate, following the memoryless property of Poisson processes.
-
-In this version of the code, each exponential draw and re-draw is implemented explicitly.
-(This is less automatic than the previous version of the code, but it is somewhat easier to see exactly what is going on.)
-
-### Overview of simulation
-
-1. Initialize the population hosts and initial infections.
-2. Add all initial events to the event queue.
-3. Repeatedly execute events until the simulation is done.
-
-These are the different events that can occur:
-
-* *Biting events* represent the transmission of strains between two hosts.
-* *Immigration events* represent the appearance of a new strain from outside the population.
-* *Immunity loss events* represent the loss of previously gained immunity.
-* *Infection transition events* represent a transition in an infection between the expression of two different var genes.
-* *Infection mutation events* mutate a gene within an infection.
-* *Ectopic recombination events* recombine genes within an infection.
-* *Death events* represent the death of a host, and the birth of a new host in its place.
-
-The code supports multiple populations, but (as of 2 November 2017) transmission dynamics are not integrated between populations.
-The rest of this document is written assuming a single population.
-
-### Initialization
-
-1. `N_GENES_INITIAL` genes are generated to populate the global gene pool, consisting of alleles with random values in `[0, N_ALLELES_INITIAL[i] - 1]` at locus `i`.
-2. `N_HOSTS` hosts are born, with lifetimes drawn from exponential distribution with mean `MEAN_HOST_LIFETIME`, truncated at `MAX_HOST_LIFETIME`.
-3. `N_INITIAL_INFECTIONS` random infections are generated, with host drawn randomly from the population and strains generated as uniform-random samples from the gene pool.
-
-### Biting events
-
-The waiting time between biting events is drawn from an exponential distribution with mean
-
-```
-BITING_RATE_MEAN * (
-    1 + BITING_RATE_RELATIVE_AMPLITUDE * cos(
-        2 * pi * (now / T_YEAR - BITING_RATE_PEAK_PHASE)
-    ))
+# Standard model variant
+
+This directory contains the archived C++ agent-based model used for Scenario 1
+(no trade-off), Scenario 2 with a strong transmissibility–duration trade-off,
+and Scenario 3 (mitotic recombination rate versus recombination load).
+The [model overview](../README.md) maps all four scenarios to their launchers.
+Scenario 2 with a weak trade-off and Scenario 4 use the
+[time-series variant](../time_series/README.md).
+
+The model extends the malaria *var*-gene framework originally documented by
+Ed Baskerville in 2017. This README describes the code and manuscript workflow
+present in this branch, reviewed on 7 December 2026.
+
+## Run the model
+
+Run commands from the repository root. A small, isolated execution check is:
+
+~~~bash
+python3 tests/smoke_simulation.py --scenario 1
+~~~
+
+Use `--scenario 2-strong` or `--scenario 3` for the other standard-model
+cases. These tests use 80 hosts per population and one 360-day year, record the
+overrides, and check compilation and SQLite output. They do not reproduce the
+200-year manuscript experiments.
+
+For manuscript runs on Slurm, use the
+[scenario launchers](../../simulation/launchers/), for example:
+
+~~~bash
+sbatch simulation/launchers/launch_scenario01_no_tradeoff.sbatch
+~~~
+
+The launchers select this model, copy it into an isolated run directory, generate
+inputs, compile, and execute it. Their Midway2 modules and resource requests
+need adapting for other clusters.
+
+For a direct run without Slurm, the following generates one complete Scenario 1
+input and runs its full configured simulation:
+
+~~~bash
+task_run=$(mktemp -d)
+cp -R simulation/run_inputs "$task_run/run_inputs"
+(
+  cd "$task_run/run_inputs/actualRuns"
+  python3 writeParameters.py -p paramsNoTradeoff.csv -i parameters-template.py \
+    -n 55001 -r 1 -x sim -s -o semi-open
 )
-```
+python3 ABM/standard/build.py \
+  -p "$task_run/run_inputs/actualRuns/sim_55001_r0_input.py" \
+  -d "$task_run/model"
+mkdir "$task_run/outputs"
+(
+  cd "$task_run/outputs"
+  "$task_run/model/bin/varRdiv"
+)
+~~~
 
-where `now` is the current time, so that the maximum biting rate is `BITING_RATE_MEAN * (1 + BITING_RATE_RELATIVE_AMPLITUDE` and the minimum biting rate is `BITING_RATE_MEAN * (1 - BITING_RATE_RELATIVE_AMPLITUDE`, and the biting rate varies sinusoidally over the year.
+This uses the supplied 200-year settings and draws a new seed; use the smoke
+test above for a short check. The [validation report](../../docs/reproducibility_check_2026-12-06.md)
+describes the tested environments and limits of historical trajectory replay.
 
-Conceptually, a biting event really is a *paired* biting event: it models a mosquito biting one host, then biting another, and potentially transmitting any strains that were picked up.
+### Build and parameter files
 
-During a biting event, the following sequence occurs:
+The build requires Python 3 and C/C++ compilers with C++11 support. SQLite source
+is bundled. `build.py` uses the active Python interpreter for code generation,
+supports paths with spaces, and propagates generator/compiler failures.
 
-1. A source host is chosen uniformly randomly from the population.
-2. A destination host is chosen uniformly randomly from the population. Currently (2 November 2017; TODO: maybe change), the destination host may be the same as the source host.
-3. Each infection currently expressing a gene (i.e., not in the liver stage; see "Expression dynamics" below) is chosen for inclusion in a *source set* with probability `GENE_TRANSMISSIBILITY / n_active_infections` if `CONINFECTION_REDUCES_TRANSMISSION` is `true; or just `GENE_TRANSMISSIBILITY` otherwise.
-4. A *transmission set* of strains is formed with the same size as the source set. Each member of this set is formed by uniformly randomly drawing two strains from the source set (with replacement). If the two strains are the same, then the strain is included in the transmission set unmodified. If the strains are different, then they are recombined to form a new strain. Each recombined strain consist of a random sample of size `N_GENES_PER_STRAIN`, without replacement, of the `2 * N_GENES_PER_STRAIN` genes in the two strains being recombined.
-5. All strains in the *transmission set* are transmitted to the destination host, initiating an infection.
+A complete Python or JSON input supplies the names and types in
+[`src/parameters.hpp.template`](src/parameters.hpp.template). The build
+generates `generated/parameters.hpp` and `generated/managers/*.cpp`,
+copies source/provenance files, and produces `bin/varRdiv`.
+Parameters are compiled constants; changing them requires a new build, except
+for a positive integer seed override passed to the executable.
 
-### Immigration events
+Python lists become C++ initializer lists; enum strings are passed as C++
+tokens. Filename values require embedded quotes, for example
+`SAMPLE_DB_FILENAME = '"samples.sqlite"'`.
+The inherited `parameters-example.py` is incomplete for the current schema.
+Use [the scenario template](../../simulation/run_inputs/actualRuns/parameters-template.py)
+with its CSVs and generator, or the smoke-test workflow.
 
-The waiting time between immigration events follows an exponential distribution with rate `IMMIGRATION RATE`.
+Use a fresh build and output directory for each run. The model refuses an
+existing output database, and relative database paths resolve from the
+execution directory. A seed override such as
+`/absolute/path/to/model/bin/varRdiv 1234` must also run in a fresh output
+directory. Preserve the generated input and compiled header to record a run's
+actual settings and seed.
 
-An immigration event infects a random host with a new strain.
+## Biological and spatial representation
 
-With probability $P_IMMIGRATION_INCLUDES_NEW_GENES$, the new strain includes $N_IMMIGRATION_NEW_GENES$ new genes.
+Hosts belong to explicitly coupled populations. Strains carry
+`N_GENES_PER_STRAIN` genes, and each gene is represented by `N_LOCI` ordered
+epitope loci with discrete alleles. The supplied manuscript inputs use 60 genes,
+two loci, two host populations, and a 360-day year.
 
-A new gene is a modified copy of a randomly sampled existing gene, with the allele at one randomly sampled locus set to a new allele.
-Since alleles are indexed starting at zero, the value of a new allele is simply equal to the current number of alleles at the locus; and the new number of alleles at that locus increases by 1.
+Genes store `upsGroup`, `is_functional`, `recombRate`, `avTransRate`,
+and `dur`, as well as their allele vector and origin metadata. The stored
+group labels 0 and 1 correspond to manuscript groups 1 and 2. They encode
+hypothesized trait groups; their correspondence with biological ups groups
+is a model hypothesis.
 
-The other genes in the strain are randomly sampled from existing genes.
+For directly assigned traits, `avTransRate` is functionality multiplied by
+the group's `FUNCTION_CATEGORY`, and `dur` is functionality multiplied by
+`DURATION_CATEGORY`. The infection's baseline transmissibility also includes
+`GENE_TRANSMISSIBILITY`. The manuscript's gene-level absolute fitness,
+`Td`, denotes transmissibility times expression duration, excluding the
+population contact rate. It is not the stored `is_functional` value.
+Immune recognition can shorten realized expression.
 
-### Infection mutation events
+Infections enter a nontransmissible liver stage and then express genes
+sequentially. Their expression order is shuffled unless
+`HIGH_FUNCTION_EXPRESS_FIRST` is enabled. With receptor partitioning disabled,
+`MAX_LIVER_MOI` and `MAX_ACTIVE_MOI` constrain establishment at the
+respective stages. Hosts that die are replaced by immunologically naive hosts.
 
-The waiting time between mutation events, for each infection, is exponentially distributed with rate `MUTATION_RATE * N_GENES_PER_STRAIN * N_LOCI`.
+### Contact events and repertoire reassortment
 
-During a mutation event, a randomly chosen locus within a randomly chosen gene within the strain is chosen to be mutated.
-The new allele at the chosen locus follows the same rule as for new genes in immigration events: the value of a new allele is equal to the current number of alleles at the locus; and the new number of alleles at that locus increases by 1.
+At a bite from population `i`, a donor host is selected uniformly. Recipient
+population `j` has weight
+`N_HOSTS[j] * DISTANCE_MAT[i][j]^(-DIST_POWER)`; a recipient host is then drawn
+uniformly within that population. Thus local and cross-population transmission
+are both explicit. This coupling is separate from external regional immigration,
+which is disabled in the manuscript inputs.
 
-### Ectopic recombination events
+When scheduling a bite, the event rate is
+`BITING_RATE_MEAN[i] * N_HOSTS[i] * seasonal_multiplier`. A daily vector of
+length `T_YEAR` supplies the multiplier when present; otherwise the code
+uses its sinusoidal fallback. Optional IRS factors multiply this rate.
+The next waiting time is drawn from an exponential distribution with that rate.
 
-The waiting time between recombination events, for each possible unordered pair of different genes within a strain, is exponentially distributed with rate `ECTOPIC_RECOMBINATION_RATE`.
+With receptor partitioning disabled, an active infection is selected for
+transmission with probability `GENE_TRANSMISSIBILITY * active_gene->avTransRate`,
+divided by the donor's active-infection count when
+`COINFECTION_REDUCES_TRANSMISSION` is enabled. Two strains are sampled with
+replacement from the resulting source set for each transmitted repertoire.
+Different parental strains exchange existing genes; identical parents transmit
+unchanged. This meiotic repertoire reassortment is distinct from the mitotic
+creation of new genes during blood-stage infection.
 
-This recombination event is a *conversion* with probability `P_ECTOPIC_RECOMBINATION_IS_CONVERSION`.
-Under conversion, both genes are replaced with a single new, recombined gene.
-Otherwise, two new genes replace the existing pair of genes.
+### Gene traits and immune memory
 
-The following assumes 0-indexing of loci.
+| Parameters | Meaning |
+| --- | --- |
+| `GROUP_GENE_RATIOS`, `FIX_GENE_RATIO` | Initial repertoire proportions and whether newly assembled repertoires retain fixed proportions |
+| `FUNCTION_CATEGORY`, `DURATION_CATEGORY`, `FUNC_DUR_DIRECT_SPECIFIFICATION` | Group-specific traits assigned directly or through the implemented trait relationship |
+| `TRADE_OFF_S` | Weight of the gene-duration trait in the expression-transition calculation |
+| `CONTINUOUS_FUNCTION`, `MINIMUM_FUNCTION` | Functionality distribution and expression cutoff |
+| `IMMUNITY_LOSS_RATE`, `TRANSITION_RATE_IMMUNE`, `TRANSITION_RATE_NOT_IMMUNE` | Immune-memory loss and gene-expression transition settings |
 
-Given two genes, `gene_1`, and `gene_2`, we will choose new genes `new_gene_1` and `new_gene_2` to replace them, in the same position in the expression order, as follows.
+Under the supplied `SPECIFIC_IMMUNITY` mode, completion of expression adds
+allele-specific memory. Recognition of a gene's epitopes accelerates switching;
+genes with `is_functional <= MINIMUM_FUNCTION` are skipped. Both immune
+recognition and the configured trait relationship affect expression duration.
+The `GENERAL_IMMUNITY` and `NEUTRALITY` enums are inherited options, not
+the selection modes validated by the manuscript workflow.
 
-First, a recombination breakpoint is drawn in the half-open interval `[0, N_LOCI)`.
+### Mitotic recombination, mutation, and load
 
-If the breakpoint is `0` and the recombination event is a conversion, then both new genes are set to be the same as `gene_1`.
+The source retains the prefix `ECTOPIC_RECOMBINATION` for mitotic
+recombination. Per-gene rates come from `ECTOPIC_RECOMBINATION_RATE` and
+`RECOMB_UNIFORM_DIST`. An eligible pair has rate weight
+`gene_i->recombRate * gene_j->recombRate`. The infection's total rate sums
+the weights and is multiplied by `RECOMBINATION_ON`.
+`GROUPS_DO_NOT_SHARE_ALLELE` separates initial allele pools and restricts
+mitotic recombination to within-group pairs.
 
-If the breakpoint is `0` and the recombination event is *not* a conversion, then both genes are left unchanged.
+Recombination exchanges epitope alleles and can generate new alleles when
+configured. Offspring functionality depends on parental sequence similarity
+and the recombination settings. If `RECOMBINATION_LOAD` is false,
+nonfunctional offspring do not replace their parental repertoire entries;
+if true, they can remain in repertoires but are skipped during expression.
+Mutation introduces a new allele at one randomly chosen locus of one gene.
 
-If the breakpoint is not `0`, then `new_gene_1` is formed by copying alleles from `gene_1` for loci less than the breakpoint, and by copying alleles from `gene_2` for loci greater than or equal to the breakpoint.
+Zero mitotic-recombination and mutation rates suppress new-gene generation in
+Scenario 2. `RECOMBINATION_ON` governs mitotic events and does not disable
+meiotic repertoire reassortment during transmission.
 
-If the recombination is a conversion, then `new_gene_2 = gene_2`.
+## Events and SQLite outputs
 
-Otherwise, `new_gene_2` is formed analogously to `new_gene_1`, by copying alleles from `gene_2` for loci less than the breakpoint, and by copying alleles from `gene_1` for loci greater than or equal to the breakpoint.
+The simulation uses discrete events in continuous time. Separate indexed queues
+track host death, bites, expression transitions, mutation, mitotic recombination,
+and immune-memory loss, with additional events for enabled regional-pool,
+intervention, sampling, verification, and checkpoint operations.
 
-### Death events
+| Tables | Contents |
+| --- | --- |
+| `summary`, `summary_alleles` | Population infection/transmission counts and circulating strain, gene, and allele diversity |
+| `sampled_infections` | Active blood-stage infections in sampled hosts |
+| `sampled_strains`, `sampled_genes`, `sampled_alleles` | Sampled repertoire membership, gene metadata, and allele identities |
+| `sampled_immunity` | Existing allele-specific memory entries in sampled hosts |
+| `sampled_duration` | Recorded durations of cleared infections |
+| `extinct_genes`, `extinct_geneAlleles` | Extinct gene-variant metadata and alleles |
 
-When a host dies, it is replaced with a new host with no infections and noimmune history and a lifetime drawn from a truncated exponential distribution with pre-truncation mean `MEAN_HOST_LIFETIME` and maximum value `MAX_HOST_LIFETIME.
+The standard `summary` table has 11 columns and does not include
+`group1NumGenes` or `group2NumGenes`; those two columns are added by the
+time-series variant. `OUTPUT_HOSTS`, `OUTPUT_STRAINS`, and `OUTPUT_GENES`
+control additional history tables.
 
-### Immune selection modes
+`HOST_SAMPLING_PERIOD` is a vector of within-year days, combined with
+`HOST_SAMPLING_START_YEAR`. Hosts are sampled independently with probability
+`HOST_SAMPLE_SIZE / total_host_count`, so the realized sample size varies.
+A sampled host without immune memory has no `sampled_immunity` rows, and a host
+without active blood-stage infections has no `sampled_infections` rows.
+Consequently, these tables alone do not identify every sampled host.
 
-### Expression dynamics
+Checkpoint routines exist, but checkpoint restart has not been validated for
+all later extensions. Checkpointing is disabled by the supplied manuscript
+template. Preserve original outputs rather than assuming exact historical
+trajectory replay across compilers or platforms.
 
-## Event queue implementation
+## Source map and attribution
 
-Event queues are implemented using an *indexed priority heap*, an efficient data structure for retrieving the next item in a collection according to some property (key), in this case, the next time of an event, and for adding, removing, and updating items in the collection.
+The main implementation is in [`src/varmodel.cpp`](src/varmodel.cpp):
+`initialize_gene_pool`, `draw_random_destination_host`, `transmit`,
+`get_gene_pair_recomb_rates`, `recombine_infection`,
+`update_transition_time`, `sample_hosts`, and `write_summary` implement
+the behavior described above. Data structures are in `src/datamodel/`;
+event queues are in `src/util/EventQueue.hpp`.
 
-A *heap* is a binary tree, typically implemented using an array using the following indexing scheme:
-
-```
-           0
-     1           2
-  3     4     5     6
-07 08 09 10 11 12 13 14
-```
-
-Each event in the tree has the property that its time is less than its two children.
-E.g., the event at index 6 has time less than the events at indices 13 and 14;
-the event at index 2 has time less than the events at indices 5 and 6;
-and the event at index 0 has time less than the events at indices 1 and 2.
-
-This means that, if the heap is in a consistent state, the event with the lowest time is always stored at index 0.
-
-The heap is *indexed* using a hash table mapping event IDs to the location of the event in the heap.
-This makes it possible to find an event whose time needs updating in the tree in constant time.
-
-When an event time is changed, the heap can be made consistent again by moving the event to the appropriate height in the tree by swapping parents and children.
-This process is limited by the height of the tree, meaning that update operations are logarithmic in the number of events; this is why the heap is so efficient.
-
-## History and overview of changes
-
-This code is a new, simpler implementation of the malaria var gene evolution model by Qixin He, in which var genes are composed of loci with varying alleles.
-That model code was based on a model by Yael Artzy-Randrup, implemented by Ed Baskerville, in which var genes are simply distinguished from each other by identity.
-
-The main changes from the previous implementation are as follows:
-
-* Some details of model behavior have changed (see section below).
-* Parameters are compile-time constants instead of being dynamically loaded from JSON at runtime, which added unnecessary complexity to the C++ code.
-A Python script is used to generate the `parameters.hpp` constants file from either JSON or from a Python module.
-* The abstraction layer for database output was removed.
-Output tables (for sampling) are written using raw calls to the SQLite API.
-* You can save and load checkpoints&mdash;complete on-disk representations of the simulation state.
-The checkpointing code is automatically generated by a Python script that parses C++ data structures.
-Checkpoints are SQLite databases following a simple object relational model (ORM) for the simulation state, and are suitable as a basis for more detailed analysis than periodic sampling.
-* C++ language features are used only where they clearly make the code better without impairing readability for people with limited familiarity with C++.
-
-## Code generation for parameters and database output
-
-## Debugging and testing
-
-Debugging output is produced via the `PRINT_DEBUG` macro, whose first argument is an integer debugging level.
-
-The `PRINT_DEBUG_LEVEL` parameter controls what debugging output is actually produced.
-
-Note that turning on all debugging output will substantially slow down the simulation, not to mention.
-(Because `PRINT_DEBUG_LEVEL` is a compile-time constant, the compiler will eliminate all unused debugging statements from the code.)
-
-Before each simulation, a small set of unit tests are run on parts of the code to ensure they are working correctly.
-
-Additionally, every `VERIFICATION_PERIOD` in simulation time units, data structures are checked for integrity.
-
-## Behavioral changes from previous model
-
-All changes listed here are relative to [VarModel repo commit f66d253](https://github.com/pascualgroup/VarModel/commit/f66d253176960a539db9628c1a7aeaa7fa4ab6f1).
-
-### Elimination of inactive state between gene expressions
-
-There is no longer an "inactive" state between gene expressions.
-Instead, state transitions go directly from the liver (waiting) stage to the first expression, then the second expression, and so on.
-
-### Dead code removal
-
-TODO: list unused functionality that was removed
-
-### Bug fix: off-by-one error in ectopic recombination
-
-In the previous version of the code, there was an off-by-one error in choosing the crossover point.
-
-The crossover point was never chosen to be just before the last locus; rather, the farthest along it could be was before the second-to-last locus.
-This has been fixed in the new version of the code.
-
-### Bug fix in recombination during transmission
-
-In choosing the two strains to be recombined, the recombination probability was set assuming that a distinct pair of strains would be selected, but in fact the same pair could be selected for recombination.
-
-Now, the code simply chooses two random strains.
-If they are the same, no recombination occurs; if they are different, recombination occurs.
+The inherited documentation credits Ed Baskerville's implementation of a model
+by Qixin He, building on a model by Yael Artzy-Randrup implemented by
+Ed Baskerville. The current repository extends that framework with gene-group
+traits, spatial coupling, and manuscript scenarios. The earlier README is
+preserved in Git history.

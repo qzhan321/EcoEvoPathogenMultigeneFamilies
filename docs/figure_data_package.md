@@ -30,7 +30,22 @@ Supplementary Figures S1 and S2 require their separate schematic artwork.
 ## Use
 
 Extract the data archive, install the packages in `analysis/R_packages.txt`,
-and use the code snapshot identified by the archive's `CODE_MANIFEST.csv`:
+and use the code snapshot identified by the archive's `CODE_MANIFEST.csv`.
+
+The currently prepared archive matches commit
+[`41bef4c21b4b55154e72a867dbf71f49f443c56a`](https://github.com/qzhan321/EcoEvoPathogenMultigeneFamilies/tree/41bef4c21b4b55154e72a867dbf71f49f443c56a).
+Its compatibility check includes README hashes. In a separate clone used for
+archive reproduction, select that snapshot before running the wrapper:
+
+```bash
+git checkout --detach 41bef4c21b4b55154e72a867dbf71f49f443c56a
+```
+
+The 7 December model-guide revisions change documentation, not the simulation,
+analysis, or plotting code. The archive's compatible-code manifest still needs
+refreshing against the final code release before public deposit.
+
+With that code snapshot selected, run:
 
 ```bash
 bash /path/to/figure_supporting_data_2026-12-06/reproduce_figures.sh \
