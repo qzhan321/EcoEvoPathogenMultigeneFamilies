@@ -19,8 +19,9 @@ Hosts belong to one or more explicitly simulated populations. Strains carry
 length `N_LOCI`. Genes have a group label, functionality value, mitotic
 recombination rate, transmissibility multiplier, and expression-duration trait.
 The two groups are stored as `upsGroup = 0` and `1`, corresponding to groups
-1 and 2 in the manuscript. These modeled trait groups do not establish a
-biological identification with upsA and upsB/C.
+1 and 2 in the manuscript. Group labels refer to the trait classes defined in
+each scenario, which we use to explore hypotheses about differences between
+upsA and upsB/C.
 
 Infections pass through a nontransmissible liver stage and sequential
 blood-stage gene expression. The expression order is shuffled per infection
