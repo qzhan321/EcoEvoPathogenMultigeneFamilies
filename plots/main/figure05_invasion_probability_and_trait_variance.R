@@ -83,7 +83,8 @@ p1 <- ggplot(combined, aes(x = 1 -  meanPTS, y = varDur, fill = log(InvasionProb
     strip.text = element_text(color = "black", size = sizeV, angle = 0),
     strip.background = element_blank()) +
   scale_color_gradient(name = "log(Estimated Group 1\nInvasion Probability)", low = "blue", high = "red") +
-  scale_fill_gradient(name = "log(Estimated Group 1\nInvasion Probability)", low = "blue", high = "red") 
+  scale_fill_gradient(name = "log(Estimated Group 1\nInvasion Probability)", low = "blue", high = "red") +
+  scale_shape_discrete(name = "Initial ratio\n(group 1:group 2)")
 print(p1) 
 
 p2 <- ggplot(combined, aes(x = 1 -  meanPTS, y = varTrans, fill = log(InvasionProbability), col = log(InvasionProbability), shape = InitialRatio)) +
@@ -100,7 +101,8 @@ p2 <- ggplot(combined, aes(x = 1 -  meanPTS, y = varTrans, fill = log(InvasionPr
     strip.text = element_text(color = "black", size = sizeV, angle = 0),
     strip.background = element_blank()) +
   scale_color_gradient(name = "log(Estimated Group 1\nInvasion Probability)", low = "blue", high = "red") +
-  scale_fill_gradient(name = "log(Estimated Group 1\nInvasion Probability)", low = "blue", high = "red") 
+  scale_fill_gradient(name = "log(Estimated Group 1\nInvasion Probability)", low = "blue", high = "red") +
+  scale_shape_discrete(name = "Initial ratio\n(group 1:group 2)")
 print(p2)
 
 p3 <- ggplot(combined, aes(x = 1 -  meanPTS, y = varFixedFitness, fill = log(InvasionProbability), col = log(InvasionProbability), shape = InitialRatio)) +
@@ -117,7 +119,8 @@ p3 <- ggplot(combined, aes(x = 1 -  meanPTS, y = varFixedFitness, fill = log(Inv
     strip.text = element_text(color = "black", size = sizeV, angle = 0),
     strip.background = element_blank()) +
   scale_color_gradient(name = "log(Estimated Group 1\nInvasion Probability)", low = "blue", high = "red") +
-  scale_fill_gradient(name = "log(Estimated Group 1\nInvasion Probability)", low = "blue", high = "red")  
+  scale_fill_gradient(name = "log(Estimated Group 1\nInvasion Probability)", low = "blue", high = "red") +
+  scale_shape_discrete(name = "Initial ratio\n(group 1:group 2)")
 print(p3)
 
 # Check log-domain validity; nonpositive/undefined probabilities cannot be log plotted.
