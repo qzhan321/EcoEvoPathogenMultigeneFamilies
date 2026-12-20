@@ -122,9 +122,10 @@ Its reproduction wrapper was tested from a freshly extracted archive and
 generated ten quantitative figure PDFs. See the
 [data-package guide](docs/figure_data_package.md) for contents, scope, and the
 three restored replay seeds. The data are kept outside Git; public deposit and
-the final code-release reference are pending. The 20 December release candidate
-records exact compatible code-file checksums after the final Figure 5 and S5
-labeling updates.
+its permanent identifier are pending. Compatible code is pinned by the
+[`scientific-reports-v1.0.0`](https://github.com/qzhan321/EcoEvoPathogenMultigeneFamilies/tree/scientific-reports-v1.0.0)
+tag. The 20 December release candidate records exact compatible code-file
+checksums after the final Figure 5 and S5 labeling updates.
 
 New input generation draws fresh random seeds. Reproducing individual published
 stochastic realizations requires their original input files and seeds.

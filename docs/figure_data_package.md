@@ -3,7 +3,10 @@
 The final data-release candidate is stored in the submission directory's
 `publication_data/` folder, alongside this repository. It is approximately
 171 MB compressed and is deliberately kept outside Git. It has not yet been
-deposited publicly; the permanent data identifier and code release are pending.
+deposited publicly, so its permanent data identifier is pending. Compatible
+code is pinned by the
+[`scientific-reports-v1.0.0`](https://github.com/qzhan321/EcoEvoPathogenMultigeneFamilies/tree/scientific-reports-v1.0.0)
+tag.
 
 The archive `figure_supporting_data_2026-12-20.tar.gz` contains:
 
@@ -33,8 +36,8 @@ and use the code snapshot identified by the archive's `CODE_MANIFEST.csv`.
 
 The archive's `metadata/CODE_MANIFEST.csv` records the exact compatible code
 files by size and SHA-256. The release candidate is aligned with the
-`scientific-reports-submission` branch after the final Figure 5 and S5 labeling
-updates. A versioned release tag will be assigned before public deposit.
+`scientific-reports-v1.0.0` tag after the final Figure 5 and S5 labeling
+updates.
 
 With that code snapshot selected, run:
 
