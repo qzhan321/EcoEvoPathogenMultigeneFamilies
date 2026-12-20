@@ -1,10 +1,11 @@
 # Separate figure-data package
 
-The final data-release candidate is stored in the submission directory's
+The local copy of the final data archive is stored in the submission directory's
 `publication_data/` folder, alongside this repository. It is approximately
-171 MB compressed and is deliberately kept outside Git. It has not yet been
-deposited publicly, so its permanent data identifier is pending. Compatible
-code is pinned by the
+171 MB compressed and is deliberately kept outside Git history. The archive and
+its checksum are publicly available as assets of the
+[`scientific-reports-v1.0.0` release](https://github.com/qzhan321/EcoEvoPathogenMultigeneFamilies/releases/tag/scientific-reports-v1.0.0).
+Compatible code is pinned by the
 [`scientific-reports-v1.0.0`](https://github.com/qzhan321/EcoEvoPathogenMultigeneFamilies/tree/scientific-reports-v1.0.0)
 tag.
 
@@ -35,7 +36,7 @@ Extract the data archive, install the packages in `analysis/R_packages.txt`,
 and use the code snapshot identified by the archive's `CODE_MANIFEST.csv`.
 
 The archive's `metadata/CODE_MANIFEST.csv` records the exact compatible code
-files by size and SHA-256. The release candidate is aligned with the
+files by size and SHA-256. The released archive is aligned with the
 `scientific-reports-v1.0.0` tag after the final Figure 5 and S5 labeling
 updates.
 

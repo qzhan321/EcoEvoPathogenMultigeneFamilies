@@ -143,7 +143,8 @@ processed files, 63 SQLite subsets retaining 138 complete tables, and inputs and
 compiled parameter headers for 336 simulation/replicate pairs. The 54 processed
 files match their original Midway sources byte for byte. The smaller raw-table
 selection removes validation-only copies and tables unused by the plots.
-The package is approximately 171 MB compressed and remains outside Git.
+The package is approximately 171 MB compressed, remains outside Git history,
+and is distributed as an asset of the `scientific-reports-v1.0.0` release.
 Its reproduction wrapper was tested from a fresh archive extraction: all nine
 plotting scripts complete and export ten PDFs, and input checksums remain
 unchanged. Final Figure 5 and Supplementary Figure S5 exports were subsequently

@@ -115,16 +115,18 @@ the other figures. Several plotting scripts also require raw SQLite databases.
 ## Data, provenance, and reproducibility
 
 This repository contains code, parameter tables, the input template, and the
-seasonal mosquito-distribution input. A separate final figure-data release candidate
-contains 54 archived processed files, 63 SQLite table subsets, and original
+seasonal mosquito-distribution input. The separate figure-data archive contains
+54 archived processed files, 63 SQLite table subsets, and original
 per-run inputs and compiled parameter headers for 336 simulation/replicate pairs.
 Its reproduction wrapper was tested from a freshly extracted archive and
 generated ten quantitative figure PDFs. See the
 [data-package guide](docs/figure_data_package.md) for contents, scope, and the
-three restored replay seeds. The data are kept outside Git; public deposit and
-its permanent identifier are pending. Compatible code is pinned by the
+three restored replay seeds. The archive is kept outside Git history and is
+publicly available from the
+[`scientific-reports-v1.0.0` release](https://github.com/qzhan321/EcoEvoPathogenMultigeneFamilies/releases/tag/scientific-reports-v1.0.0).
+Compatible code is pinned by the
 [`scientific-reports-v1.0.0`](https://github.com/qzhan321/EcoEvoPathogenMultigeneFamilies/tree/scientific-reports-v1.0.0)
-tag. The 20 December release candidate records exact compatible code-file
+tag. The 20 December release records exact compatible code-file
 checksums after the final Figure 5 and S5 labeling updates.
 
 New input generation draws fresh random seeds. Reproducing individual published
