@@ -140,8 +140,7 @@ p1_legend <- as_ggplot(legend)
 
 # Label the three trait panels from left to right; keep the legend untagged.
 panel_tag_theme <- theme(
-  plot.tag = element_text(face = "bold", size = sizeV + 2),
-  plot.tag.position = "topleft"
+  plot.tag = element_text(face = "bold", size = sizeV + 2)
 )
 p1_rml <- p1_rml + labs(tag = "a") + panel_tag_theme
 p2_rml <- p2_rml + labs(tag = "b") + panel_tag_theme

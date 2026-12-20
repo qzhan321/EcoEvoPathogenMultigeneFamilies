@@ -115,21 +115,16 @@ the other figures. Several plotting scripts also require raw SQLite databases.
 ## Data, provenance, and reproducibility
 
 This repository contains code, parameter tables, the input template, and the
-seasonal mosquito-distribution input. A separate local figure-data package
+seasonal mosquito-distribution input. A separate final figure-data release candidate
 contains 54 archived processed files, 63 SQLite table subsets, and original
 per-run inputs and compiled parameter headers for 336 simulation/replicate pairs.
 Its reproduction wrapper was tested from a freshly extracted archive and
 generated ten quantitative figure PDFs. See the
 [data-package guide](docs/figure_data_package.md) for contents, scope, and the
 three restored replay seeds. The data are kept outside Git; public deposit and
-the final code-release reference are pending.
-
-The currently prepared data archive records code checksums from
-[`41bef4c`](https://github.com/qzhan321/EcoEvoPathogenMultigeneFamilies/tree/41bef4c21b4b55154e72a867dbf71f49f443c56a),
-including the earlier README files. Use a separate checkout of that commit
-with the archive's reproduction wrapper until its compatible-code manifest is
-refreshed for the final release. The subsequent model-guide revisions change
-documentation only.
+the final code-release reference are pending. The 20 December release candidate
+records exact compatible code-file checksums after the final Figure 5 and S5
+labeling updates.
 
 New input generation draws fresh random seeds. Reproducing individual published
 stochastic realizations requires their original input files and seeds.
@@ -144,7 +139,8 @@ Four of five complete original-input replays match all scientific data tables.
 Exact historical trajectory reproduction is not universal, and the complete
 simulation grid has not been regenerated. See the
 [validation report](docs/reproducibility_check_2026-12-06.md) for methods, fixes,
-test records, and limits. Final artwork matching remains an author-review step.
+test records, and limits. Final Figure 5 and S5 exports were matched to the
+manuscript; a final full-PDF proof remains an author-review step.
 
 The `.gitignore` excludes generated raw/processed data directories, default figure
 exports, build artifacts, logs, and session metadata. It keeps parameter CSVs and

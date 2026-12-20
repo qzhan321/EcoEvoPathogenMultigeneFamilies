@@ -1,12 +1,11 @@
 # Separate figure-data package
 
-The local data-release candidate is stored in the submission directory's
+The final data-release candidate is stored in the submission directory's
 `publication_data/` folder, alongside this repository. It is approximately
-171 MB compressed and is deliberately kept outside Git. It has not been
-deposited publicly; the final archive DOI and compatible code release are
-pending.
+171 MB compressed and is deliberately kept outside Git. It has not yet been
+deposited publicly; the permanent data identifier and code release are pending.
 
-The archive `figure_supporting_data_2026-12-06.tar.gz` contains:
+The archive `figure_supporting_data_2026-12-20.tar.gz` contains:
 
 - 54 original processed RData files containing 88 inventoried objects;
 - 63 SQLite table subsets preserving 138 complete tables needed directly by
@@ -32,23 +31,15 @@ Supplementary Figures S1 and S2 require their separate schematic artwork.
 Extract the data archive, install the packages in `analysis/R_packages.txt`,
 and use the code snapshot identified by the archive's `CODE_MANIFEST.csv`.
 
-The currently prepared archive matches commit
-[`41bef4c21b4b55154e72a867dbf71f49f443c56a`](https://github.com/qzhan321/EcoEvoPathogenMultigeneFamilies/tree/41bef4c21b4b55154e72a867dbf71f49f443c56a).
-Its compatibility check includes README hashes. In a separate clone used for
-archive reproduction, select that snapshot before running the wrapper:
-
-```bash
-git checkout --detach 41bef4c21b4b55154e72a867dbf71f49f443c56a
-```
-
-The 7 December model-guide revisions change documentation, not the simulation,
-analysis, or plotting code. The archive's compatible-code manifest still needs
-refreshing against the final code release before public deposit.
+The archive's `metadata/CODE_MANIFEST.csv` records the exact compatible code
+files by size and SHA-256. The release candidate is aligned with the
+`scientific-reports-submission` branch after the final Figure 5 and S5 labeling
+updates. A versioned release tag will be assigned before public deposit.
 
 With that code snapshot selected, run:
 
 ```bash
-bash /path/to/figure_supporting_data_2026-12-06/reproduce_figures.sh \
+bash /path/to/figure_supporting_data_2026-12-20/reproduce_figures.sh \
   /path/to/EcoEvoPathogenMultigeneFamilies /path/to/new_figure_outputs
 ```
 
@@ -59,14 +50,18 @@ are unchanged. It refuses an existing output directory.
 
 The current plotting scripts generate a–c panel letters for Figures 1–5 and a/b
 for S5. The [panel-letter update](panel_labels_2026-12-06.md) records the change
-and PDF-level checks. The data package uses the refreshed compatible-code hashes.
+and PDF-level checks. Figure 5 and S5 were regenerated on Midway with R 3.6.1,
+and the release package records the later R 4.5.3 macOS session separately as
+the package-validation environment.
 
 The packaged inputs were tested after fresh extraction. All nine entry points
 passed, producing the ten PDFs for Figures 1–5 and S3–S7. All input checksums
 were unchanged after plotting. The 54 processed files were also checked against
 their original Midway files and match exactly. The
-[test record](validation_2026-12-06/figure_data_package.json) records the PDF
-outputs. Matching these to the final manuscript's artwork remains necessary.
+[test record](validation_2026-12-06/figure_data_package.json) records the
+original package-wide plotting test. Final Figure 5 and S5 exports were visually
+matched to the manuscript on 20 December 2026; the final full-PDF proof remains
+an author-review step.
 
 ## Preserved seeds
 

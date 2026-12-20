@@ -146,7 +146,9 @@ selection removes validation-only copies and tables unused by the plots.
 The package is approximately 171 MB compressed and remains outside Git.
 Its reproduction wrapper was tested from a fresh archive extraction: all nine
 plotting scripts complete and export ten PDFs, and input checksums remain
-unchanged. Final artwork identity remains unverified. See the
+unchanged. Final Figure 5 and Supplementary Figure S5 exports were subsequently
+regenerated on Midway with R 3.6.1 and verified against the manuscript artwork
+on 20 December 2026. See the
 [data-package guide](figure_data_package.md) and
 [package test record](validation_2026-12-06/figure_data_package.json).
 
@@ -163,10 +165,12 @@ historical trajectory-replay limitations described above.
 
 ## Environments and operational notes
 
-- Local build and processing: Apple arm64, Apple Clang 21.0.0, Python 3.9.6,
-  R 4.5.3. R dependencies were installed into an isolated temporary library.
+- Release-package validation environment (not the original Midway plotting
+  environment): Apple arm64, Apple Clang 21.0.0, Python 3.9.6, R 4.5.3. R
+  dependencies were installed into an isolated temporary library.
 - Midway builds and simulations: CentOS 7.9, GCC 6.1.0, Python 3.7.0, one CPU per
   task. The final five-case replay array ran at most two tasks concurrently.
+  The final Figure 5 and S5 PDFs identify their plotting environment as R 3.6.1.
 - Scratch-space quota prevented new test writes. New outputs were placed in an
   isolated home-directory test workspace. Historical runs remained read-only.
 - The user's default allocation had a zero-CPU limit on the selected partition;
@@ -177,8 +181,9 @@ Selected Slurm records: primary tests 50364293–50364297; additional replicates
 probe 50364377. Compilation and simulation completed for the probe; its job
 returned nonzero because its explicit numerical-equality assertion failed.
 
-The working repository was not committed or pushed. Temporary snapshot commits
-were created solely to exercise clean cloning.
+The validation work initially used temporary snapshot commits to exercise clean
+cloning. The organized workflow was subsequently committed and pushed to the
+public `scientific-reports-submission` branch.
 
 ## Test records
 
@@ -189,7 +194,7 @@ were created solely to exercise clean cloning.
 - [Final complete simulation comparisons](validation_2026-12-06/simulation_comparison.json)
 - [Exploratory executable repeatability checks](validation_2026-12-06/exploratory_determinism_checks.json)
 - [Higher-transmission shortened-run probe](validation_2026-12-06/higher_transmission_probe.json)
-- [R session information](validation_2026-12-06/R_sessionInfo.txt)
+- [R session information for the later macOS package-validation environment](validation_2026-12-06/R_sessionInfo.txt)
 
 The records document workflow execution and its limits. Figure datasets and
 original run inputs are now preserved in the separate local package.
