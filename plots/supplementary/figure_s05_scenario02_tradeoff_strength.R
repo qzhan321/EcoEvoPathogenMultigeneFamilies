@@ -212,8 +212,7 @@ for (i in seq_along(seasonality)) {
     
     # Tag the upper weak-trade-off and lower strong-trade-off blocks.
     panel_tag_theme <- theme(
-      plot.tag = element_text(face = "bold", size = sizeV + 2),
-      plot.tag.position = "topleft"
+      plot.tag = element_text(face = "bold", size = sizeV + 2)
     )
     p2_no_legend_title <- p2_no_legend_title + labs(tag = "a") + panel_tag_theme
     p1_no_legend_title <- p1_no_legend_title + labs(tag = "b") + panel_tag_theme
